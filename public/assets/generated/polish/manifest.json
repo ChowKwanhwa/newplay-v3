@@ -1,0 +1,32 @@
+{
+  "images": {
+    "coop-card-game": {
+      "file": "coop-card-game.webp",
+      "url": "https://visionary.beer/api/generations/b4a89f4a-f504-4400-baa6-351fdc550bb5/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiYjRhODlmNGEtZjUwNC00NDAwLWJhYTYtMzUxZmRjNTUwYmI1IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzAsImV4cCI6MTc5NTc0NDYzMH0.mS4eZR746Pien6Xf_4nDy9CTzdR-TTRuJ-TBe5Vjxmo"
+    },
+    "newcoin-points-logo": {
+      "file": "newcoin-points-logo.webp",
+      "url": "https://visionary.beer/api/generations/c24f0b2c-51d9-43d4-9462-db0975ac330f/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiYzI0ZjBiMmMtNTFkOS00M2Q0LTk0NjItZGIwOTc1YWMzMzBmIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzAsImV4cCI6MTc5NTc0NDYzMH0.Tf-8bn-8p242xhh3eupAgPWmbWkuU5cizk1b-NGPVG0"
+    },
+    "coop-card-payment": {
+      "file": "coop-card-payment.webp",
+      "url": "https://visionary.beer/api/generations/7a1092ab-7a12-4890-ac95-e2d009ffc6af/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiN2ExMDkyYWItN2ExMi00ODkwLWFjOTUtZTJkMDA5ZmZjNmFmIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzAsImV4cCI6MTc5NTc0NDYzMH0.QqP5CwIvZIsqXxp_KXvYZgeKYmQBmIMBXWSuB-HZCbs"
+    },
+    "coop-card-tech": {
+      "file": "coop-card-tech.webp",
+      "url": "https://visionary.beer/api/generations/6aba66f7-db03-477a-8f5f-d189bbe20f1c/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiNmFiYTY2ZjctZGIwMy00NzdhLThmNWYtZDE4OWJiZTIwZjFjIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzAsImV4cCI6MTc5NTc0NDYzMH0.HNiKehH4-G9n-BxecJCZl3q_VOpbsJx77eZLsZBl6bE"
+    },
+    "nodes-coming-soon": {
+      "file": "nodes-coming-soon.webp",
+      "url": "https://visionary.beer/api/generations/4845b640-d30f-4d13-9eb4-326a79d3ce28/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiNDg0NWI2NDAtZDMwZi00ZDEzLTllYjQtMzI2YTc5ZDNjZTI4IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzEsImV4cCI6MTc5NTc0NDYzMX0.VV6vLIVZalZJ0ofVHHvgZP_YVIJGtV23XcSFvSdDZpI"
+    },
+    "newcoin-token-logo": {
+      "file": "newcoin-token-logo.webp",
+      "url": "https://visionary.beer/api/generations/586a7581-7d60-4b41-b690-f58b66c7267f/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiNTg2YTc1ODEtN2Q2MC00YjQxLWI2OTAtZjU4YjY2YzcyNjdmIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzAsImV4cCI6MTc5NTc0NDYzMH0.N9BHt7aO2ugdUxMWLcIbjTLZ8wyqeVM2zcCxypWlL84"
+    },
+    "coop-card-creator": {
+      "file": "coop-card-creator.webp",
+      "url": "https://visionary.beer/api/generations/ae34b9d7-f828-453b-970e-bef6fcf89780/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiYWUzNGI5ZDctZjgyOC00NTNiLTk3MGUtYmVmNmZjZjg5NzgwIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3Mzc0MzQsImV4cCI6MTc5NTc0NDYzNH0.D77Uku5dPd5nHgjUvh3ffeQafeEsCCUJwEZiu2p2TaI"
+    }
+  }
+}

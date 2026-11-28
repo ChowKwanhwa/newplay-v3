@@ -1,0 +1,51 @@
+{
+  "images": {
+    "hero-plai-poster": {
+      "file": "hero-plai-poster.webp",
+      "url": "https://visionary.beer/api/generations/f10dd452-a53b-4e6f-8fc5-ae496e267bcf/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiZjEwZGQ0NTItYTUzYi00ZTZmLThmYzUtYWU0OTZlMjY3YmNmIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4MTEsImV4cCI6MTc5NTYxOTAxMX0.aNGlGiyrgd2uCd-V_KBNJEu81jqGpsmXWxqJW78-0kc",
+      "task_id": "cmww4w21q5jvdviyd5zeay3ue"
+    },
+    "deck-jump": {
+      "file": "deck-jump.webp",
+      "url": "https://visionary.beer/api/generations/1e729474-aa36-4d43-b42d-06a8e04c81b1/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiMWU3Mjk0NzQtYWEzNi00ZDQzLWI0MmQtMDZhOGUwNGM4MWIxIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4MTEsImV4cCI6MTc5NTYxOTAxMX0.tOibsTS6CoAzuDSuyop6vr1v3twSchtoUYDWL6JnLTM",
+      "task_id": "cmww4w9rz5jvpviydac8zqcv9"
+    },
+    "deck-lieflat": {
+      "file": "deck-lieflat.webp",
+      "url": "https://visionary.beer/api/generations/3681db80-1e06-41b4-8d1c-bb5cac070624/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiMzY4MWRiODAtMWUwNi00MWI0LThkMWMtYmI1Y2FjMDcwNjI0IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4MzMsImV4cCI6MTc5NTYxOTAzM30.EXXa6CLkLeqBG3LGxnlmtwnx5Xhfj7WNfjUlyLpIWpE",
+      "task_id": "cmww4w4mo5jvhviydbbgxt6x3"
+    },
+    "deck-2048": {
+      "file": "deck-2048.webp",
+      "url": "https://visionary.beer/api/generations/6ed862b1-d748-4a8f-9e00-70fc647e3290/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiNmVkODYyYjEtZDc0OC00YThmLTllMDAtNzBmYzY0N2UzMjkwIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4MzMsImV4cCI6MTc5NTYxOTAzM30.Tho9LeKfvJ3k5e1Rbuv9DLlMPNTt5ovWOtv-oSWOIkg",
+      "task_id": "cmww4w7d25jvmviyd2b0r457r"
+    },
+    "deck-poker": {
+      "file": "deck-poker.webp",
+      "url": "https://visionary.beer/api/generations/948cac52-266b-4821-aa17-75aa067e72f5/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiOTQ4Y2FjNTItMjY2Yi00ODIxLWFhMTctNzVhYTA2N2U3MmY1IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4MzMsImV4cCI6MTc5NTYxOTAzM30.P-jNYvtOcPq1RLwny1YClfHz8YKMt6zR1bYfslZJCIE",
+      "task_id": "cmww4wch95jvvviydx8zlvl78"
+    },
+    "deck-studio": {
+      "file": "deck-studio.webp",
+      "url": "https://visionary.beer/api/generations/2076b4e9-19b5-487e-9abd-cbcd5cf27e32/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiMjA3NmI0ZTktMTliNS00ODdlLTlhYmQtY2JjZDVjZjI3ZTMyIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MTE4NTQsImV4cCI6MTc5NTYxOTA1NH0.C7l2XUxawt5ADuRQcSllHHZUnFwt1sJZIU5MbSHB_OY",
+      "task_id": "cmww4weqf5jvyviyd52cj9y14"
+    },
+    "hero-samurai-plai-poster": {
+      "file": "hero-samurai-plai-poster.webp",
+      "url": "https://visionary.beer/api/generations/c7ef1539-2835-4541-9d2b-1013581fc806/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiYzdlZjE1MzktMjgzNS00NTQxLTlkMmItMTAxMzU4MWZjODA2IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU2MzE0MDMsImV4cCI6MTc5NTYzODYwM30.A0-q0uMplqijHXQiPSyHIzsr-hUSA3XSnDOjm_TzWqs",
+      "task_id": "cmwwgjwsz0izzukkmnedccl4z"
+    }
+  },
+  "video": {
+    "provider": "visionary",
+    "model": "minimax-h3",
+    "id": "cmww4xvcn5jxsviyd3xp2474g",
+    "file": "hero-plai-loop.mp4"
+  },
+  "samurai_video": {
+    "provider": "visionary",
+    "model": "minimax-h3",
+    "id": "cmwwgr2cz0jd0ukkmtugdxmkk",
+    "file": "hero-samurai-plai-loop.mp4"
+  }
+}

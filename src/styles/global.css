@@ -1,0 +1,461 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@layer base {
+  html {
+    background-color: var(--np-midnight);
+    color: #ffffff;
+    font-family: var(--np-font-body);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  html[lang="en"] {
+    font-family: 'NewPlay Space', var(--np-font-body);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--np-midnight);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #0be08b;
+    outline-offset: 3px;
+  }
+}
+
+/* Approved NewPlay brush-stroke highlight animations */
+@keyframes np-brush-stroke {
+  from {
+    clip-path: polygon(
+      0 0, -4% 0, -2% 6%, -3% 16%, 0 18%, -3% 23%, -1% 39%, -4% 44%,
+      -2% 52%, -3% 60%, 0 62%, -2% 67%, -1% 81%, -4% 86%, -2% 94%, -3% 100%, 0 100%
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0, 100% 0, 102% 6%, 101% 16%, 104% 18%, 101% 23%, 103% 39%, 100% 44%,
+      102% 52%, 101% 60%, 104% 62%, 102% 67%, 103% 81%, 100% 86%, 102% 94%, 101% 100%, 0 100%
+    );
+  }
+}
+
+@keyframes np-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes np-equalize {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes np-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes np-float-gentle {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes np-ticket-glow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes np-shake {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-7deg) translateX(-4px); }
+  40% { transform: rotate(7deg) translateX(4px); }
+  60% { transform: rotate(-6deg) translateX(-3px); }
+  80% { transform: rotate(5deg) translateX(3px); }
+}
+
+.np-shake {
+  animation: np-shake 0.48s ease-in-out infinite;
+}
+
+.np-hero-gradient-latin {
+  background: linear-gradient(92deg, #ffffff 8%, #8ce8ff 46%, #0be08b 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.np-hero-gradient-ending {
+  background: linear-gradient(90deg, #7be6ff 0%, #0be08b 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.np-marker {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: #05289c;
+  padding-inline: 0.08em;
+}
+
+.np-marker::before {
+  content: "";
+  position: absolute;
+  inset: 0.14em -0.04em 0.06em -0.04em;
+  border-radius: 6px;
+  z-index: -1;
+  transform-origin: left center;
+}
+
+.np-marker-yellow::before {
+  background: linear-gradient(95deg, #ffe44d 0%, #ffef82 100%);
+  transform: rotate(-1.1deg);
+  box-shadow: 0 8px 30px rgba(255, 228, 77, 0.32);
+}
+
+.np-marker-mint::before {
+  background: linear-gradient(95deg, #a8f5d5 0%, #6ef4c2 100%);
+  transform: rotate(0.9deg);
+  box-shadow: 0 8px 30px rgba(11, 224, 139, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .np-marker-yellow::before {
+    animation: np-brush-stroke 0.95s cubic-bezier(0.32, 0.12, 0.22, 0.98) 0.28s both;
+  }
+  .np-marker-mint::before {
+    animation: np-brush-stroke 0.95s cubic-bezier(0.32, 0.12, 0.22, 0.98) 0.92s both;
+  }
+  .np-eq-bar {
+    transform-origin: bottom;
+    animation: np-equalize var(--eq-speed, 1.15s) ease-in-out var(--eq-delay, 0s) infinite;
+  }
+  .np-float {
+    animation: np-float-gentle 4.6s ease-in-out infinite;
+  }
+  .np-spin-slow {
+    animation: np-spin-slow 24s linear infinite;
+  }
+  .np-aurora {
+    animation: np-aurora-drift 11s ease-in-out infinite;
+  }
+}
+
+/* =========================================================
+   NEWPLAY SIGNATURE BUTTON SYSTEM (4 Bold Designer Variants)
+   ========================================================= */
+
+/* 1. Arcade 3D Tactile Push Button */
+.np-btn-arcade {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid #0a1333;
+  box-shadow: 0 5px 0 var(--arcade-shadow, #0a208c), 0 14px 32px var(--arcade-glow, rgba(35, 75, 255, 0.38));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.np-btn-arcade:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--arcade-shadow, #0a208c), 0 20px 42px var(--arcade-glow, rgba(35, 75, 255, 0.5));
+}
+
+.np-btn-arcade:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--arcade-shadow, #0a208c), 0 4px 12px var(--arcade-glow, rgba(35, 75, 255, 0.3));
+}
+
+.np-btn-arcade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.np-btn-arcade:hover::after {
+  transform: translateX(260%) skewX(-20deg);
+}
+
+/* 2. Cyber Chamfered Angled Frame Button with Curtain Fill Wipe */
+.np-btn-cyber {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.np-btn-cyber::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cyber-fill, #0be08b);
+  transform: translateX(-104%) skewX(-14deg);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-btn-cyber:hover::before {
+  transform: translateX(0%) skewX(0deg);
+}
+
+.np-btn-cyber:hover {
+  transform: translateY(-2px);
+}
+
+/* 3. Kinetic Premiere Ticket Button with Animated Conic Rim */
+.np-btn-ticket-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-btn-ticket-wrap:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.np-btn-ticket-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #ffe44d, #0be08b, #234bff, #c6b8ff, #ffe44d);
+  animation: np-ticket-glow 4.2s linear infinite;
+}
+
+/* 4. Editorial Sticker Offset Button */
+.np-btn-sticker {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid currentColor;
+  box-shadow: 4px 4px 0 var(--sticker-shadow, #101b42);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.np-btn-sticker:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sticker-shadow, #101b42);
+}
+
+.np-btn-sticker:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--sticker-shadow, #101b42);
+}
+
+/* Dual-slot sliding arrow swap */
+.np-arrow-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  overflow: hidden;
+}
+
+.np-arrow-slot svg {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-arrow-slot svg:last-child {
+  position: absolute;
+  transform: translate(-125%, 125%);
+}
+
+.group:hover .np-arrow-slot svg:first-child {
+  transform: translate(125%, -125%);
+}
+
+.group:hover .np-arrow-slot svg:last-child {
+  transform: translate(0, 0);
+}
+
+/* Ronin-style horizontal fade masks */
+.ronin-video-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 70%, transparent 88%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 70%, transparent 88%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 768px) {
+  .ronin-video-mask {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 10%, black 72%, transparent 89%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 10%, black 72%, transparent 89%);
+    mask-composite: intersect;
+  }
+}
+
+.ronin-hero-title-shadow {
+  filter: drop-shadow(0 8px 28px rgba(4, 10, 28, 0.85)) drop-shadow(0 2px 10px rgba(4, 10, 28, 0.9));
+}
+
+.ronin-carousel-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+/* Subtle interactive spotlight border card */
+.np-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.np-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(11, 224, 139, 0.22),
+    rgba(35, 75, 255, 0.16) 42%,
+    transparent 72%
+  );
+}
+
+.np-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Holographic shimmer sweep */
+.np-holo-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 45%,
+    rgba(168, 245, 213, 0.28) 52%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.np-holo-sweep:hover::after {
+  transform: translateX(250%) skewX(-18deg);
+}
+
+/* Luxury 12-Zodiac Fortune Spotlight Card & Holographic Collector Sheen */
+.np-fortune-spotlight-wrap {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.np-fortune-spotlight-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    #ffe44d 0deg,
+    #ffa6ad 90deg,
+    #0be08b 180deg,
+    #38b6ff 270deg,
+    #ffe44d 360deg
+  );
+  animation: np-ticket-glow 7s linear infinite;
+}
+
+.np-perspective-1200 {
+  perspective: 1200px;
+}
+
+.np-holo-foil {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 228, 77, 0.35) 0%,
+    rgba(255, 166, 173, 0.25) 28%,
+    rgba(11, 224, 139, 0.3) 55%,
+    rgba(56, 182, 255, 0.35) 82%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+}
+
+.np-orbit-spin {
+  animation: np-spin-slow 38s linear infinite;
+}
+
+@keyframes np-card-charge-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15% { transform: translate(-5px, -3px) rotate(-3deg) scale(1.03); }
+  30% { transform: translate(6px, 2px) rotate(3deg) scale(1.05); }
+  45% { transform: translate(-6px, 3px) rotate(-4deg) scale(1.07); }
+  60% { transform: translate(5px, -4px) rotate(4deg) scale(1.09); }
+  75% { transform: translate(-4px, 2px) rotate(-2deg) scale(1.11); }
+  90% { transform: translate(4px, -2px) rotate(2deg) scale(1.13); }
+}
+
+.np-charge-shake {
+  animation: np-card-charge-shake 0.42s linear infinite;
+}
+
+@keyframes np-holo-glare-sweep {
+  0% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translateX(220%) skewX(-24deg); opacity: 0; }
+}
+
+.np-holo-glare {
+  animation: np-holo-glare-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

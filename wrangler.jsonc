@@ -1,0 +1,32 @@
+{
+  "name": "newplay-v2",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "services": [
+    {
+      "binding": "LEGACY_SITE",
+      "service": "newplay-website"
+    }
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "newplay.game",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.newplay.game",
+      "custom_domain": true
+    },
+    {
+      "pattern": "v2-preview.newplay.game",
+      "custom_domain": true
+    }
+  ]
+}
