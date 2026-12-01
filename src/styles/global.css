@@ -459,3 +459,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Arcade pages */
+.np-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+body.np-game-full {
+  overflow: hidden;
+}

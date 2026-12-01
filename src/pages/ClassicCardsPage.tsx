@@ -36,7 +36,7 @@ export function ClassicCardsPage() {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = '/assets/generated/deck-poker.webp';
             }}
-            alt={isEn ? 'Classic Cards Club' : '经典棋牌'}
+            alt={isEn ? 'Classic Cards Club' : '脑力竞技'}
             className="h-full w-full object-cover object-center opacity-52"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#070f2e] via-[#070f2e]/84 to-[#070f2e]/25" />
@@ -51,7 +51,7 @@ export function ClassicCardsPage() {
           >
             <span className="np-latin inline-flex items-center gap-2 rounded-full border border-[#ff7aa8]/45 bg-[#ff7aa8]/14 px-3.5 py-1 text-xs font-black tracking-[0.18em] text-[#ffc2d6]">
               <Sparkles className="h-3.5 w-3.5 text-[#ffe44d]" />
-              {isEn ? 'NEWPLAY CYBER CARD CLUB · ZERO WAGERING' : '经典棋牌 · 纯策略零下注'}
+              {isEn ? 'NEWPLAY CYBER CARD CLUB · ZERO WAGERING' : '脑力竞技 · 纯策略零下注'}
             </span>
 
             <h1 className="mt-4 text-5xl font-black leading-[1.04] tracking-tight sm:text-7xl">

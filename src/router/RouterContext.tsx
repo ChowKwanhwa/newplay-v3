@@ -11,7 +11,12 @@ export type AppRoute =
   | '/newcoin/'
   | '/cooperation/'
   | '/about/'
-  | '/nodes/';
+  | '/nodes/'
+  | '/stack/'
+  | '/snake/'
+  | '/leaderboard/'
+  | '/account/'
+  | '/privacy/';
 
 const ROUTE_MAP: Record<string, AppRoute> = {
   '/': '/',
@@ -35,6 +40,16 @@ const ROUTE_MAP: Record<string, AppRoute> = {
   '/about/': '/about/',
   '/nodes': '/nodes/',
   '/nodes/': '/nodes/',
+  '/stack': '/stack/',
+  '/stack/': '/stack/',
+  '/snake': '/snake/',
+  '/snake/': '/snake/',
+  '/leaderboard': '/leaderboard/',
+  '/leaderboard/': '/leaderboard/',
+  '/account': '/account/',
+  '/account/': '/account/',
+  '/privacy': '/privacy/',
+  '/privacy/': '/privacy/',
 };
 
 export function normalizeRoute(pathname: string): AppRoute {

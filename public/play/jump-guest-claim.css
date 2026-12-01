@@ -1,0 +1,12 @@
+/* Jump results only; the common account, Stack and 2048 styles are unchanged. */
+.np-unified-game .result-card [data-guest-save] {
+  display:block;width:100%;min-height:46px;padding:10px 12px;margin:0 0 10px;
+  border:1px solid #1a6047;border-radius:12px;background:#21684d;color:#fff;
+  font:inherit;font-size:14px;font-weight:750;line-height:1.35;cursor:pointer;
+}
+.np-unified-game .result-card [data-guest-save]:focus-visible {outline:3px solid #b5e6c9;outline-offset:3px}
+.np-unified-game .result-card [data-guest-save]:disabled {opacity:.72;cursor:progress}
+.np-unified-game .result-card [data-guest-save][hidden] {display:none}
+.np-unified-game .result-card:has([data-guest-save]:not([hidden])) #restart-button {
+  color:#285b43;background:#eef3ed;border:1px solid #c6d9cd;box-shadow:none;
+}

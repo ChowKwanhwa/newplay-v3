@@ -1,0 +1,21 @@
+/* Shared game navigation. Only named nav elements; no game/board button selectors. */
+:root{--game-nav-breath:8px;--game-nav-height:calc(56px + var(--game-nav-breath) + env(safe-area-inset-top,0px));--game-nav-ink:#34516b}
+.game-nav{box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;height:var(--game-nav-height)!important;min-height:var(--game-nav-height);width:100%;max-width:1440px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + var(--game-nav-breath)) max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));background:transparent!important;border:0!important;box-shadow:none!important;color:var(--game-nav-ink);isolation:isolate}
+.game-nav .game-nav-back,.game-nav .game-nav-brand,.game-nav .game-nav-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--game-nav-ink);font:600 12px/1.3 system-ui,-apple-system,'PingFang SC',sans-serif;white-space:nowrap;position:relative;border-radius:18px;outline-offset:-2px}
+.game-nav .game-nav-back,.game-nav .game-nav-action{gap:6px;padding:0 12px;border:1px solid #ffffffad;background:linear-gradient(145deg,#ffffffa3,#f5f9ff55);box-shadow:inset 0 1px #ffffffb3,0 2px 7px #21466a0b;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .16s,background .16s,box-shadow .16s}
+.game-nav .game-nav-back{justify-self:start}
+.game-nav .game-nav-brand{justify-self:center;grid-column:2;padding:0 4px;background:none;border:0;filter:drop-shadow(0 1px 2px #ffffff70)}
+.game-nav .game-nav-brand img{display:block;width:112px!important;height:auto!important;max-width:none;aspect-ratio:833.25/194.75;object-fit:contain}
+.game-nav .game-nav-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;grid-column:3;min-width:0;justify-self:end}
+.game-nav .game-nav-action{cursor:pointer;flex:none}
+.game-nav .game-nav-action.icon-only{width:44px;padding:0;border-radius:16px}
+.game-nav .nav-glyph{display:block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.game-nav .game-nav-back:hover,.game-nav .game-nav-action:hover{background:#ffffffc2;box-shadow:inset 0 1px white,0 4px 10px #21466a17;transform:translateY(-1px);filter:none}
+.game-nav .game-nav-back:active,.game-nav .game-nav-action:active{transform:translateY(1px) scale(.98)}
+.game-nav a:focus-visible,.game-nav button:focus-visible{outline:3px solid #527dc2;outline-offset:1px}
+.game-nav #sound[aria-pressed='false'] .nav-sound-on,.game-nav #sound[aria-pressed='true'] .nav-sound-off{display:none}
+.game-nav #sound[aria-pressed='true']{color:#236e80;background:#e5f7f4bd}
+@media(max-width:760px){:root{--game-nav-height:calc(44px + var(--game-nav-breath) + env(safe-area-inset-top,0px))}.game-nav{gap:8px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}.game-nav .game-nav-back,.game-nav .game-nav-action{padding:0 9px;font-size:11px;border-radius:15px}.game-nav .nav-glyph{width:19px;height:19px}.game-nav #sound-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.game-nav #sound{width:44px;padding:0}.game-nav-page-jump .game-shell{height:calc(100svh - var(--game-nav-height))}}
+@media(max-width:350px){.game-nav .game-nav-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.game-nav .game-nav-back{width:44px;padding:0}.game-nav [data-leaderboard-link] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-height:480px) and (min-width:480px) and (max-width:900px){:root{--game-nav-breath:4px;--game-nav-height:calc(44px + var(--game-nav-breath) + env(safe-area-inset-top,0px))}}
+@media(prefers-reduced-motion:reduce){.game-nav .game-nav-back,.game-nav .game-nav-action{transition:none}.game-nav .game-nav-back:hover,.game-nav .game-nav-action:hover,.game-nav .game-nav-back:active,.game-nav .game-nav-action:active{transform:none}}

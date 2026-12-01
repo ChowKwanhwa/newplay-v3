@@ -13,8 +13,11 @@ import { ScrollProgressDock } from './components/ScrollProgressDock';
 import { PlaiCursorCompanion } from './components/PlaiCursorCompanion';
 import { GamesHubPage } from './pages/GamesHubPage';
 import { LieFlatPage } from './pages/LieFlatPage';
-import { PlaiJumpPage } from './pages/PlaiJumpPage';
-import { Plai2048Page } from './pages/Plai2048Page';
+import { ArcadeGamePage } from './pages/ArcadeGamePage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
+import { AccountPage } from './pages/AccountPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { AccountProvider } from './account/AccountContext';
 import { ClassicCardsPage } from './pages/ClassicCardsPage';
 import { StudioPage } from './pages/StudioPage';
 import { NewCoinPage } from './pages/NewCoinPage';
@@ -31,12 +34,17 @@ const ROUTE_TITLES: Record<AppRoute, { zh: string; en: string }> = {
   '/lieflat/': { zh: '躺平发育 · NewPlay', en: 'Lie Flat Defense · NewPlay' },
   '/jump/': { zh: '普莱跳一跳 · NewPlay', en: 'Plai Sky Jump · NewPlay' },
   '/2048/': { zh: '普莱 2048 · NewPlay', en: 'Plai 2048 · NewPlay' },
-  '/classic/': { zh: '经典棋牌 · NewPlay', en: 'Classic Cards Club · NewPlay' },
+  '/classic/': { zh: '脑力竞技 · NewPlay', en: 'Brain Sports Club · NewPlay' },
   '/studio/': { zh: '普莱 AI 工作室 · NewPlay', en: 'Plai AI Studio · NewPlay' },
   '/newcoin/': { zh: 'NewCoin 生态 · NewPlay', en: 'NewCoin Ecosystem · NewPlay' },
   '/cooperation/': { zh: '合作 · 一起创造 · NewPlay', en: 'Cooperation · NewPlay' },
   '/about/': { zh: '关于 NewPlay · Play New.', en: 'About NewPlay · Play New.' },
   '/nodes/': { zh: '节点计划 · Coming Soon · NewPlay', en: 'Genesis Nodes · Coming Soon · NewPlay' },
+  '/stack/': { zh: '普莱叠塔 · NewPlay', en: 'Plai Stack · NewPlay' },
+  '/snake/': { zh: '普莱贪吃蛇 · NewPlay', en: 'Plai Snake · NewPlay' },
+  '/leaderboard/': { zh: '排行榜 · NewPlay', en: 'Leaderboard · NewPlay' },
+  '/account/': { zh: '我的账号 · NewPlay', en: 'My Account · NewPlay' },
+  '/privacy/': { zh: '游戏账号隐私说明 · NewPlay', en: 'Game Account Privacy · NewPlay' },
 };
 
 function NewPlayShell() {
@@ -124,7 +132,7 @@ function NewPlayShell() {
       </a>
 
       {route === '/' && <ScrollProgressDock />}
-      <PlaiCursorCompanion />
+      {!['/2048/', '/jump/', '/stack/', '/snake/'].includes(route) && <PlaiCursorCompanion />}
       <Navbar onOpenPremiere={() => setPremiereOpen(true)} />
 
       <main id="main-content">
@@ -153,8 +161,13 @@ function NewPlayShell() {
             )}
             {route === '/games/' && <GamesHubPage onOpenFortune={() => openFortune(0)} />}
             {route === '/lieflat/' && <LieFlatPage />}
-            {route === '/jump/' && <PlaiJumpPage />}
-            {route === '/2048/' && <Plai2048Page />}
+            {route === '/jump/' && <ArcadeGamePage gameId="jump" />}
+            {route === '/2048/' && <ArcadeGamePage gameId="2048" />}
+            {route === '/stack/' && <ArcadeGamePage gameId="stack" />}
+            {route === '/snake/' && <ArcadeGamePage gameId="snake" />}
+            {route === '/leaderboard/' && <LeaderboardPage />}
+            {route === '/account/' && <AccountPage />}
+            {route === '/privacy/' && <PrivacyPage />}
             {route === '/classic/' && <ClassicCardsPage />}
             {route === '/studio/' && <StudioPage />}
             {route === '/newcoin/' && <NewCoinPage />}
@@ -180,7 +193,9 @@ export default function App() {
   return (
     <LanguageProvider>
       <RouterProvider>
-        <NewPlayShell />
+        <AccountProvider>
+          <NewPlayShell />
+        </AccountProvider>
       </RouterProvider>
     </LanguageProvider>
   );

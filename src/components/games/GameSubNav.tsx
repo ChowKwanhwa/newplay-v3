@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Gamepad2, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -15,16 +15,28 @@ interface GameTab {
 
 const GAME_TABS: GameTab[] = [
   { route: '/games/', labelZh: '好玩宇宙', labelEn: 'Hub', accent: '#0be08b', badge: 'HUB' },
+  { route: '/2048/', labelZh: '普莱 2048', labelEn: '2048', accent: '#0be08b', badge: '2048' },
+  { route: '/jump/', labelZh: '普莱跳一跳', labelEn: 'Jump', accent: '#59d2ff', badge: 'JUMP' },
+  { route: '/stack/', labelZh: '普莱叠塔', labelEn: 'Stack', accent: '#ffb547', badge: 'STACK' },
+  { route: '/snake/', labelZh: '普莱贪吃蛇', labelEn: 'Snake', accent: '#c38bff', badge: 'SNAKE' },
+  { route: '/leaderboard/', labelZh: '排行榜', labelEn: 'Leaderboard', accent: '#ffe44d', badge: 'RANK' },
   { route: '/lieflat/', labelZh: '躺平发育', labelEn: 'Lie Flat', accent: '#ffe04b', badge: 'TD' },
-  { route: '/jump/', labelZh: '普莱跳一跳', labelEn: 'Plai Jump', accent: '#59d2ff', badge: 'JUMP' },
-  { route: '/2048/', labelZh: '普莱 2048', labelEn: '2048', accent: '#a8f5d5', badge: '2048' },
-  { route: '/classic/', labelZh: '经典棋牌', labelEn: 'Cards Club', accent: '#ff7aa8', badge: 'CARDS' },
+  { route: '/classic/', labelZh: '脑力竞技', labelEn: 'Brain Sports', accent: '#ff7aa8', badge: 'CARDS' },
 ];
 
 export function GameSubNav() {
   const { route } = useRouter();
   const { isEn } = useLanguage();
   const [muted, setMuted] = useState(() => arcadeAudio.isMuted());
+  const navRef = useRef<HTMLElement>(null);
+
+  // On narrow screens the tab strip scrolls; keep the current game's tab visible.
+  useEffect(() => {
+    const nav = navRef.current;
+    const tab = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !tab) return;
+    nav.scrollLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+  }, [route]);
 
   return (
     <div className="sticky top-16 z-40 border-b border-white/10 bg-[#060e2a]/85 backdrop-blur-xl">
@@ -39,6 +51,7 @@ export function GameSubNav() {
         </AppLink>
 
         <nav
+          ref={navRef}
           aria-label={isEn ? 'Game Worlds Navigation' : '游戏世界导航'}
           className="flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center"
         >
@@ -49,6 +62,7 @@ export function GameSubNav() {
               <AppLink
                 key={tab.route}
                 href={tab.route}
+                aria-current={active ? 'page' : undefined}
                 onClick={() => arcadeAudio.playClick()}
                 className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-black transition-colors sm:px-3.5 ${
                   active ? 'text-[#051030]' : 'text-blue-100/80 hover:text-white'

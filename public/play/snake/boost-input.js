@@ -1,0 +1,4 @@
+/* V7 input edges only. No delayed timer, no ledger, no synthetic paid click. */
+(function(root){'use strict';function create({hold,escape,canPlay,now=()=>performance.now()}){let down=false,at=0,lastTap=null,paid=false;const stop=()=>hold(false);
+ return{down(e){if(e?.isTrusted===false||e?.repeat||down||!canPlay())return false;const t=now();down=true;at=t;if(lastTap!==null&&t-lastTap<=200){lastTap=null;paid=true;stop();escape();return true;}lastTap=null;paid=false;hold(true);return false;},up(e){if(e?.isTrusted===false||!down)return;const t=now();down=false;stop();lastTap=!paid&&t-at<=160?at:null;paid=false;},reset(){down=false;at=0;lastTap=null;paid=false;stop();},held:()=>down&&!paid};}
+const api={create};if(typeof module==='object'&&module.exports)module.exports=api;else root.SnakeBoostInput=api;})(typeof window!=='undefined'?window:globalThis);

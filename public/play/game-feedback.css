@@ -1,0 +1,21 @@
+/* Shadow is decorative; gameplay, hitboxes and layout do not move. */
+.game-shell[data-game-feedback]::after,
+#board[data-game-feedback]::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--plai-feedback-edge, #328977aa);
+}
+.game-shell[data-game-feedback="jump-release"] { --plai-feedback-edge: #297667a8; }
+.game-shell[data-game-feedback="jump-perfect"],
+.game-shell[data-game-feedback="jump-combo"],
+.game-shell[data-game-feedback="jump-hop-final"],
+.game-shell[data-game-feedback="jump-coin"],
+#board[data-game-feedback="tile-milestone"],
+#board[data-game-feedback="tile-win"] { --plai-feedback-edge: #b17f28cf; }
+.game-shell[data-game-feedback="jump-miss"] { --plai-feedback-edge: #a65d62ae; }
+#board[data-game-feedback="tile-move"] { --plai-feedback-edge: #337e9f82; }
+#board[data-game-feedback="tile-merge"] { --plai-feedback-edge: #147f82b3; }

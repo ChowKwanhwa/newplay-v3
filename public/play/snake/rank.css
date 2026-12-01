@@ -1,0 +1,39 @@
+.snake-footer-actions{display:flex;align-items:center;gap:10px}
+.snake-footer-actions #snake-board-open{min-height:36px;padding:5px 9px;border-radius:10px;border:1px solid #a07532;background:#fff5d6;color:#6d4318;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+#snake-board-open svg,#snake-result-board svg{width:17px;height:17px;flex:none}
+#snake-account{width:auto;padding:0 11px;font-size:13px;white-space:nowrap}
+#snake-account.has-avatar{padding:0;width:42px;display:grid;place-items:center}
+#snake-account.has-avatar>span:not(.np-avatar){display:none}
+#snake-account .np-avatar{width:32px;height:32px}
+.snake-round-actions{display:flex;gap:7px}
+.snake-round-actions #start{flex:1;min-width:0}
+.snake-round-actions #snake-result-board{display:flex;align-items:center;justify-content:center;gap:3px;flex:0 0 40%;border:1px solid #f0c57e99;background:#ffd88716;color:#ffdb9d;font-size:12px}
+.snake-round-actions #snake-result-board[hidden],#snake-rank-signin[hidden]{display:none}
+.panel #snake-rank-result{margin:9px 0 0}
+.panel #snake-rank-signin{width:auto;margin-top:4px;min-height:34px;padding:3px 8px;color:#93f4df;background:transparent;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#snake-board{box-sizing:border-box;width:min(450px,calc(100% - 28px));max-width:none;min-height:0;max-height:88dvh;padding:0;border:1px solid #9dc6bf;border-radius:24px;background:linear-gradient(155deg,#f8fffc,#e9f4f4);color:#153443;box-shadow:0 24px 80px #061f3f43;overflow:hidden}
+#snake-board::backdrop{background:#0d263b86}
+#snake-board .snake-board-header{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 36px 36px;gap:6px;align-items:center;padding:14px 17px;height:auto;min-height:0;border-color:#d0e5e4}
+#snake-board h2{margin:0;font-size:clamp(17px,5.3vw,23px);line-height:1.2;color:#153443;text-align:left}
+#snake-board-refresh,#snake-board-close{display:grid;place-items:center;min-height:36px;width:36px;border:1px solid #a8c9c5;border-radius:10px;background:#fff;color:#255667;font-size:23px;line-height:1}
+#snake-board-refresh svg{width:19px;height:19px}
+#snake-board-refresh[aria-busy=true] svg{animation:snake-rank-spin .92s linear infinite}
+#snake-board-scroll{height:min(430px,61dvh);overflow:auto;padding:10px 17px 16px;overscroll-behavior:contain}
+#snake-board-rows{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#snake-board-rows li{display:grid;grid-template-columns:31px 31px minmax(0,1fr) max-content;gap:7px;align-items:center;min-height:45px;padding:6px 9px;border-radius:11px;background:#fff9}
+#snake-board-rows li[data-viewer]{background:#d9f7eb;outline:1px solid #a5d9ca}
+#snake-board-rows li[data-podium]{background:#f7edd5}
+.snake-board-place{font-size:12px;font-variant-numeric:tabular-nums;text-align:center;color:#496375}
+.snake-board-place svg{width:20px;height:20px;color:var(--medal,#855b0f);display:block;margin:auto}
+.snake-board-pic{width:31px;height:31px;display:block;border-radius:10px;background:#deeee9;object-fit:cover}
+.snake-board-pic.fallback{display:grid;place-items:center;font-size:13px;font-weight:750;color:#256759}
+.snake-board-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-width:0}
+.snake-board-score{font-size:15px;text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+#snake-board-message{margin:20px 0;text-align:center;font-size:14px;color:#35546a}
+@keyframes snake-rank-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){#snake-account{padding:0 8px;font-size:12px}#snake-account.has-avatar{width:34px}#snake-account .np-avatar{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){#snake-board-refresh[aria-busy=true] svg{animation:none;opacity:.5}}
+
+/* Status remains in the accessibility tree, never in visual board flow. */
+#snake-board .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+#snake-board-message[data-error]{position:sticky;bottom:0;z-index:1;margin:10px 0 0;padding:10px 12px;border:1px solid #b6cece;border-radius:11px;background:#f4fbfaf5;box-shadow:0 3px 15px #143e5617;font-size:13px}

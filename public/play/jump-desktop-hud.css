@@ -1,0 +1,24 @@
+/* Independent local desktop HUD candidate; V65 phone queries stay untouched. */
+@media(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){
+ .game-nav-page-jump .hud{top:26px;left:26px;right:24px;height:48px;align-items:center}
+ .game-nav-page-jump .score-block{height:48px;min-width:72px;max-width:calc(100% - 160px);align-items:flex-start;justify-content:center;text-align:left}
+ .game-nav-page-jump .score-block>.score-label{font-size:10px;line-height:12px;letter-spacing:.6px;text-align:left}
+ .game-nav-page-jump .score-block>#jump-score{font-size:34px;line-height:36px;letter-spacing:-1px}
+ .game-nav-page-jump .score-block>#jump-score.np-current-long{font-size:29px}
+ .game-nav-page-jump .hud-actions{gap:8px;align-items:center}
+ .game-nav-page-jump .hud-actions .icon-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;border:1px solid #294c3b13;border-radius:50%;background:#ffffff65}
+ .game-nav-page-jump .hud-actions #jump-board-open{background:#ffffff65;border-color:#294c3b13;color:#95701f}
+ .game-nav-page-jump .hud-actions #jump-board-open:hover,.game-nav-page-jump .hud-actions .icon-button:hover{background:#fff}
+ .game-nav-page-jump .hud-actions .icon-button svg{width:22px;height:22px}
+ .game-nav-page-jump .hud>.np-record-comparison{top:62px;left:0;right:108px;height:28px;display:flex;gap:9px;align-items:center;justify-content:flex-start;grid-template-rows:auto;row-gap:0}
+ .game-nav-page-jump .hud>.np-record-comparison>div{display:flex;flex-direction:row;grid-row:auto;align-items:center;justify-content:flex-start;gap:5px;min-width:0}
+ .game-nav-page-jump .hud>.np-record-comparison>div+div::before{content:'·';font:400 11px/18px system-ui;color:#657b87;margin-right:3px}
+ .game-nav-page-jump .hud>.np-record-comparison span{font-size:10px;line-height:18px;white-space:nowrap}
+ .game-nav-page-jump .hud>.np-record-comparison strong{font-size:12px;line-height:18px;align-self:center;min-width:0;white-space:nowrap}
+ .game-nav-page-jump .hud>.np-record-comparison .np-record-login{font-size:10px}
+ .game-nav-page-jump .hud>.np-record-gap{display:none}
+ .game-nav-page-jump .np-game-coins{top:88px;right:24px;width:auto;max-width:100px;min-height:28px;height:28px;padding:4px 9px;display:flex;gap:5px;border-radius:15px;align-items:center}
+ .game-nav-page-jump .np-game-coins>img{width:20px;height:20px;flex:0 0 20px}
+ .game-nav-page-jump .np-game-coins>strong{font:650 17px/20px system-ui;min-width:1ch;white-space:nowrap;overflow-wrap:normal}
+ .game-nav-page-jump .np-game-coins>span,.game-nav-page-jump .np-game-coins>small,.game-nav-page-jump .np-game-coins>[data-coin-gain]{display:none!important}
+}

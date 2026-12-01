@@ -7,3 +7,7 @@ dist/
 .DS_Store
 *.log
 *.local
+.dev.vars
+.dev.vars.*
+__pycache__/
+tsconfig.tsbuildinfo

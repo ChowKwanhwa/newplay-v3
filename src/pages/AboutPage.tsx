@@ -54,7 +54,7 @@ export function AboutPage({ onOpenPremiere }: AboutPageProps) {
           icon: Gamepad2,
           tag: '01 · 游戏宇宙',
           title: '下一局，换个脑洞。',
-          desc: '轻量进入，发现熟悉玩法的新可能。躺平发育、经典棋牌、跳一跳与 2048，打开即玩、轻松上头。',
+          desc: '轻量进入，发现熟悉玩法的新可能。2048、跳一跳、叠塔、贪吃蛇、躺平发育与脑力竞技，打开即玩、轻松上头。',
           cta: '进入好玩宇宙',
           href: '/games/',
           accent: '#ffe44d',

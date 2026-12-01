@@ -1,6 +1,6 @@
 {
   "name": "newplay-v2",
-  "main": "worker/index.js",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-25",
   "assets": {
     "directory": "./dist",
@@ -28,5 +28,79 @@
       "pattern": "v2-preview.newplay.game",
       "custom_domain": true
     }
-  ]
+  ],
+  "d1_databases": [
+    {
+      "binding": "GAME_DB",
+      "database_name": "newplay-accounts",
+      "database_id": "6f5b6dc0-e68f-40ff-9d79-99067c8bc994",
+      "migrations_dir": "migrations/accounts"
+    },
+    {
+      "binding": "GAME_DELETION_DB",
+      "database_name": "newplay-account-deletions",
+      "database_id": "171cfb8e-548a-43b8-9a39-ff38794a2909",
+      "migrations_dir": "migrations/deletions"
+    }
+  ],
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+  "vars": {
+    "GAME_ORIGIN": "https://newplay.game",
+    "EMAIL_FROM": "no-reply@newplay.game",
+    "GAME_2048_REWARDS_ENABLED": "true",
+    "GAME_GUEST_JUMP_ENABLED": "true",
+    "GAME_STACK_ENABLED": "true",
+    "GAME_SNAKE_ENABLED": "true",
+    "GAME_SNAKE_BALANCE_ENABLED": "true",
+    "GAME_SNAKE_AUTHORITY_ENABLED": "true",
+    "GAME_SNAKE_DEFERRED_START_ENABLED": "true",
+    "GAME_SNAKE_COMBAT_START_ENABLED": "true",
+    "GAME_SNAKE_MOVEMENT_START_ENABLED": "true"
+  },
+  // Preview environment: separate Worker on beta.newplay.game with its own databases.
+  // Deploy with `npm run deploy:beta`. Top level is production (newplay.game).
+  "env": {
+    "beta": {
+      "name": "newplay-v2-beta",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "beta.newplay.game", "custom_domain": true }
+      ],
+      "services": [
+        { "binding": "LEGACY_SITE", "service": "newplay-website" }
+      ],
+      "d1_databases": [
+        {
+          "binding": "GAME_DB",
+          "database_name": "newplay-accounts",
+          "database_id": "00000000-0000-0000-0000-00000000a001",
+          "migrations_dir": "migrations/accounts"
+        },
+        {
+          "binding": "GAME_DELETION_DB",
+          "database_name": "newplay-account-deletions",
+          "database_id": "00000000-0000-0000-0000-00000000d001",
+          "migrations_dir": "migrations/deletions"
+        }
+      ],
+      "send_email": [
+        { "name": "EMAIL" }
+      ],
+      "vars": {
+        "GAME_ORIGIN": "https://beta.newplay.game",
+        "EMAIL_FROM": "no-reply@newplay.game",
+        "GAME_2048_REWARDS_ENABLED": "true",
+        "GAME_GUEST_JUMP_ENABLED": "true",
+        "GAME_STACK_ENABLED": "true",
+        "GAME_SNAKE_ENABLED": "true",
+        "GAME_SNAKE_BALANCE_ENABLED": "true",
+        "GAME_SNAKE_AUTHORITY_ENABLED": "true",
+        "GAME_SNAKE_DEFERRED_START_ENABLED": "true",
+        "GAME_SNAKE_COMBAT_START_ENABLED": "true",
+        "GAME_SNAKE_MOVEMENT_START_ENABLED": "true"
+      }
+    }
+  }
 }

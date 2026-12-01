@@ -1,0 +1,381 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#edf4f7"><title>普莱 2048 · NewPlay</title><meta name="description" content="滑动合并相同数字，合出 2048 后还能继续。免登录可玩，登录保存个人纪录。"><style>:root{--ink:#132748;--blue:#2755ed;--muted:#75849a;--ice:#edf4f7;--yellow:#ffe059}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 67% 34%,#fff 0,#f2f8fa 35%,#e6eff4 100%);color:var(--ink);font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;min-height:100svh}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #2755ed;outline-offset:4px}button:disabled{opacity:.38;cursor:not-allowed}button{touch-action:manipulation}[hidden]{display:none!important}.site-head{max-width:1440px;margin:auto;height:94px;display:flex;align-items:center;gap:30px;padding:0 5vw}.site-head img{display:block}.back{font-size:13px;color:#5c6c82;margin-left:auto}.icon-button{border:1px solid #d5e0e8;background:#ffffffa8;border-radius:100px;padding:11px 15px;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink)}.icon-button>span:first-child{font-size:19px}.game-shell{max-width:1390px;margin:24px auto 40px;padding:0 5vw;display:grid;grid-template-columns:minmax(230px,1fr) minmax(350px,490px) 115px;gap:42px;align-items:center}.eyebrow{font-size:9px;letter-spacing:.19em;font-weight:700;color:#66809b;margin:0 0 22px}.intro h1{font-size:clamp(33px,3.7vw,55px);line-height:1.22;letter-spacing:-.055em;margin:0 0 22px}.intro h1>span{color:var(--blue)}.intro-copy{font-size:13px;line-height:1.9;color:#65758b}.edition{font-size:10px;letter-spacing:.07em;display:flex;align-items:center;gap:10px;margin-top:27px;color:#697c92}.edition i{width:5px;height:5px;border-radius:50%;background:#399f8a}.edition>span{color:#b6c7d1}.plai-scene{height:250px;position:relative;margin-top:27px;max-width:310px}.plai-scene img{position:absolute;height:232px;width:232px;object-fit:contain;left:23px;top:2px;filter:drop-shadow(0 16px 14px #2b477329);z-index:2}.scene-pedestal{position:absolute;width:190px;height:48px;border-radius:50%;background:linear-gradient(#eef8fb,#c9dae6);box-shadow:0 9px 0 #bacbd9,0 22px 28px #263e641f;bottom:6px;left:38px}.orbit{position:absolute;width:250px;height:110px;border:1px solid #c4d6e4;border-radius:50%;transform:rotate(-27deg);top:76px;left:3px}.floating-num{display:grid;place-items:center;position:absolute;width:46px;height:46px;border-radius:12px;font-size:21px;font-weight:700;box-shadow:0 6px 0 #c6bda3,0 12px 15px #203e5c19;background:linear-gradient(130deg,#fffdf5,#f1e5c8);z-index:3}.n-one{left:0;top:37px;transform:rotate(-12deg)}.n-two{right:2px;top:117px;transform:rotate(12deg);background:linear-gradient(130deg,#ecffff,#a6dae3);box-shadow:0 6px 0 #85b4c7,0 12px 15px #203e5c19}.plai-speech{position:absolute;bottom:-27px;left:28px;font-size:11px;color:#6b8095;line-height:1.5}.play-area{width:100%;max-width:490px;justify-self:center}.play-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:16px}.game-title>span{display:block;font-size:9px;letter-spacing:.24em;font-weight:700;margin-left:3px;margin-bottom:2px;color:#8595a7}.game-title>strong{font-size:52px;letter-spacing:-.065em;line-height:1}.title-dot{color:var(--blue)}.score-row{display:flex;gap:10px}.score-box{padding:12px 17px;min-width:95px;border:1px solid #dbe4eb;border-radius:14px;position:relative;background:#ffffffbd;box-shadow:0 4px 12px #28486b04}.score-box>span{display:block;color:#728198;font-size:10px;margin-bottom:7px;white-space:nowrap}.score-box>strong{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.score-box.best{background:#e5edf8;border-color:#d9e3f1}.score-box.best i{font-style:normal;color:#7b94c8}.score-box>b{position:absolute;right:14px;top:4px;font-size:14px;color:#2d69df;pointer-events:none;opacity:0}.score-box>b.pop{animation:score-rise .65s ease-out}.board-frame{padding:15px 15px 0;background:linear-gradient(135deg,#557ca6 0%,#2d527d 36%,#1e3a62 100%);border-radius:26px;box-shadow:inset 0 2px 1px #a8c7e1,inset 2px 0 1px #7c9fbd,inset -2px -2px 2px #112b4d,0 10px 0 #173354,0 13px 1px #7394ad,0 25px 42px #18365329;position:relative}.board-rim{padding:10px;border-radius:17px;background:#193c62;box-shadow:inset 0 3px 7px #0c203766,inset 0 -1px 0 #7293ab}.board{position:relative;aspect-ratio:1;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}.board:focus-visible{outline:2px solid #c2e2ef;outline-offset:6px;border-radius:9px}.slots,.tiles{position:absolute;inset:0}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.slot{background:linear-gradient(145deg,#264c72,#365c7e);border-radius:11px;box-shadow:inset 0 3px 5px #102b486e,0 1px 0 #7294ad55}.tile{position:absolute;left:0;top:0;width:calc((100% - 30px)/4);height:calc((100% - 30px)/4);display:grid;place-items:center;border-radius:11px;transition:transform .13s cubic-bezier(.19,.8,.35,1);color:var(--tile-ink,#3c4e5b);background:linear-gradient(135deg,var(--tile-hi,#fffcf2),var(--tile-color,#f1e6d0));box-shadow:inset 0 2px 1px #ffffffc9,inset 2px 0 1px #ffffff69,inset -1px -1px 1px #8a9eac33,0 5px 0 var(--tile-edge,#c5bba5),0 8px 7px #0e223d55;z-index:1;font-weight:750;font-size:clamp(24px,3vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-shadow:0 1px 0 #ffffff77;will-change:transform}.tile>span{transform:translateY(-1px)}.tile[data-value="4"]{--tile-color:#d5e9ec;--tile-hi:#f5fcfc;--tile-edge:#9fbac8}.tile[data-value="8"]{--tile-color:#96d8de;--tile-hi:#d8f9f6;--tile-edge:#67aab8;--tile-ink:#17556c}.tile[data-value="16"]{--tile-color:#70bcd7;--tile-hi:#bceaf4;--tile-edge:#458eb0;--tile-ink:#164f70}.tile[data-value="32"]{--tile-color:#5b96da;--tile-hi:#9dcef6;--tile-edge:#376caf;--tile-ink:#143f70}.tile[data-value="64"]{--tile-color:#3266d0;--tile-hi:#6d9af0;--tile-edge:#204795;--tile-ink:#fff;text-shadow:0 1px 2px #14347799}.tile[data-value="128"],.tile[data-value="256"],.tile[data-value="512"]{--tile-color:#254ce4;--tile-hi:#6787ff;--tile-edge:#172e9d;--tile-ink:#fff;font-size:clamp(21px,2.7vw,34px);text-shadow:0 1px 2px #14347799}.tile[data-value="256"]{--tile-color:#3d43cf;--tile-hi:#9995ff;--tile-edge:#2c3298}.tile[data-value="512"]{--tile-color:#6763cb;--tile-hi:#c4b3ff;--tile-edge:#464093}.tile.high{--tile-color:#edbf3f;--tile-hi:#fff19c;--tile-edge:#ba8d28;--tile-ink:#6b5010;font-size:clamp(18px,2.3vw,28px);text-shadow:0 1px 0 #fff9ca}.tile.legendary{--tile-color:#f2d25d;--tile-hi:#fff4b7;--tile-edge:#c49b36;box-shadow:inset 0 2px 1px #fff7ce,0 5px 0 #b78e2b,0 0 22px #ffdf6e55,0 8px 7px #0e223d55}.tile.spawn>span{animation:appear .18s ease-out}.tile.merge{animation:merge-pop .22s ease-out}.frame-footer{height:29px;display:flex;align-items:center;justify-content:space-between;color:#a5bfd5;font-size:6px;font-weight:700;letter-spacing:.13em;padding:2px 3px 0}.board-lights{color:#98bdc8;letter-spacing:.5em;font-size:5px}.game-controls{display:flex;gap:11px;margin-top:28px}.control{border:1px solid #d2dee7;background:#ffffff90;box-shadow:0 3px 0 #d6e1e8;border-radius:12px;min-height:48px;color:#40556e;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:650;flex:1}.control>span{font-size:23px;font-weight:400}.new-game{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 #07172c}.control.help{flex:0 0 48px;font-size:17px}.control:not(:disabled):active{transform:translateY(2px);box-shadow:none}.below-board{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:18px;font-size:10px;color:#70849a}.below-board p{margin:0}#milestone{border:1px solid #d8e2e9;border-radius:99px;padding:6px 9px;font-size:9px;color:#68839c}.save-note{font-size:9px;color:#91a1b0;text-align:center;margin:19px 0 0}.storage-warning{font-size:11px;color:#a15731;text-align:center}.side-note{height:500px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.vertical-type{writing-mode:vertical-rl;font-size:8px;letter-spacing:.2em;color:#8ca0b1}.mini-goal{font-size:9px;color:#7e94a8;text-align:center}.mini-goal>strong{display:block;font-size:38px;line-height:1.1;margin:10px 0;color:#b2c5d4;font-weight:500}.mini-goal p{font-size:10px;line-height:1.7}.site-foot{max-width:1390px;margin:auto;padding:15px 5vw 25px;display:flex;justify-content:space-between;gap:20px;color:#91a1b0;font-size:9px}.site-foot>span:first-child{color:#577086;font-weight:700}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}dialog{border:1px solid #fff;background:#f5fafc;color:var(--ink);border-radius:25px;padding:38px;width:min(420px,calc(100vw - 32px));box-shadow:0 30px 100px #0c244355}dialog::backdrop{background:#102b4b77;backdrop-filter:blur(7px)}dialog h2{font-size:25px;line-height:1.35;margin:0 0 18px;letter-spacing:-.035em}dialog p{font-size:13px;line-height:1.9;color:#627990}dialog .eyebrow{font-size:8px;color:#7d96aa;margin-bottom:15px}dialog .fine{font-size:11px}.close{position:absolute;right:15px;top:13px;border:0;background:none;font-size:25px;color:#7c8fa0;padding:4px 9px}.primary,.secondary{min-height:48px;border-radius:12px;border:0;padding:12px 20px;font-size:13px;font-weight:700}.primary{background:var(--blue);color:#fff}.secondary{background:#e4edf4;color:var(--ink)}dialog>.primary{width:100%;margin-top:15px}.dialog-actions{display:flex;gap:10px;margin-top:25px}.dialog-actions>button{flex:1}.how-demo{display:flex;align-items:center;justify-content:center;gap:11px;margin:25px 0}.how-demo>span{display:grid;place-items:center;border-radius:12px;background:#e1edf0;box-shadow:0 4px 0 #b6cbd4;width:55px;height:55px;font-size:25px;font-weight:700}.how-demo>span:last-child{background:#a9dce6;box-shadow:0 4px 0 #7eb5c5}.how-demo>b{font-size:16px;color:#9bafbc}.end-score{border-block:1px solid #dae4eb;padding:17px 0;margin-top:25px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#7b91a5}.end-score strong{font-size:30px;color:var(--ink)}.text-button{border:0;background:none;display:block;margin:18px auto 0;color:#668198;font-size:12px;padding:8px}.pulse .scene-pedestal{animation:glow .7s ease-out}.pulse .plai-scene img{animation:celebrate .6s ease-out}@keyframes merge-pop{0%,100%{filter:brightness(1)}45%{filter:brightness(1.2)}}@keyframes appear{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}@keyframes score-rise{0%{opacity:0;transform:translateY(5px)}20%{opacity:1}100%{opacity:0;transform:translateY(-25px)}}@keyframes celebrate{50%{transform:translateY(-10px) rotate(-3deg)}}@keyframes glow{50%{box-shadow:0 9px 0 #a1bedb,0 10px 35px #3776ff77}}
+@media(min-width:1600px){.game-shell{margin-top:65px;margin-bottom:65px}}@media(max-width:1100px){.game-shell{grid-template-columns:minmax(200px,1fr) minmax(340px,470px);gap:35px}.side-note{display:none}.intro h1{font-size:38px}.plai-scene{transform:scale(.9);transform-origin:left center}}@media(max-width:760px){.site-head{height:67px;padding:0 22px;gap:15px}.site-head img{width:99px;height:30px}.back{font-size:11px}.icon-button{padding:8px 10px;font-size:10px;gap:4px}.icon-button>span:first-child{font-size:16px}.game-shell{display:block;padding:0 21px;margin:8px auto 20px;max-width:500px}.intro{display:none}.play-area{max-width:420px}.play-heading{margin-bottom:18px}.game-title>strong{font-size:45px}.game-title>span{font-size:8px}.score-box{min-width:80px;padding:10px 13px;border-radius:12px}.score-box>span{font-size:9px;margin-bottom:5px}.score-box>strong{font-size:22px}.score-row{gap:7px}.board-frame{padding:12px 12px 0;border-radius:22px;box-shadow:inset 0 2px 1px #a8c7e1,inset -2px -2px 2px #112b4d,0 8px 0 #173354,0 11px 1px #7394ad,0 19px 30px #18365325}.board-rim{padding:8px;border-radius:14px}.slots{gap:8px}.slot,.tile{border-radius:9px}.tile{width:calc((100% - 24px)/4);height:calc((100% - 24px)/4);font-size:33px}.tile[data-value="128"],.tile[data-value="256"],.tile[data-value="512"]{font-size:27px}.tile.high{font-size:23px}.frame-footer{height:24px;font-size:5px}.game-controls{margin-top:24px;gap:9px}.control{min-height:46px;font-size:11px}.below-board{margin-top:15px;font-size:10px}.save-note{margin-top:17px}.site-foot{padding:10px 22px 22px;font-size:8px}.site-foot>span:last-child{max-width:140px;text-align:right;line-height:1.5}}
+@media(max-width:370px){.game-shell{padding:0 15px;margin-top:4px}.site-head{padding:0 16px;height:59px}.score-box{min-width:71px;padding:9px 10px}.score-box>strong{font-size:20px}.game-title>strong{font-size:38px}.play-heading{gap:10px;margin-bottom:15px}.tile{font-size:28px}.tile[data-value="128"],.tile[data-value="256"],.tile[data-value="512"]{font-size:23px}.tile.high{font-size:20px}.board-frame{padding:10px 10px 0}.below-board{font-size:9px}.control.help{flex-basis:43px}}
+@media(max-height:700px) and (max-width:760px){.site-head{height:55px}.game-shell{margin-top:2px;margin-bottom:10px}.play-heading{margin-bottom:12px}.game-controls{margin-top:21px}.save-note{margin-top:10px}.site-foot{padding-bottom:12px}.below-board{margin-top:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.mobile-plai{display:none}@media(max-width:760px){.game-title{position:relative;padding-left:36px}.mobile-plai{display:block;position:absolute;left:-9px;top:5px;width:43px;height:49px;object-fit:contain;filter:drop-shadow(0 3px 3px #58739533)}.game-title>strong{font-size:39px}}@media(max-width:370px){.game-title{padding-left:29px}.mobile-plai{left:-7px;width:34px;height:43px}.game-title>strong{font-size:34px}}
+
+.score-box>strong{display:block;white-space:nowrap}@media(max-width:760px){.score-row{flex:1;min-width:0;justify-content:flex-end}.score-box{flex:1;min-width:0;padding-inline:9px}.game-title{flex-shrink:0}}
+@media(max-height:480px) and (min-width:480px) and (max-width:900px){.intro,.side-note,.site-foot{display:none}.site-head{height:44px;padding:0 18px}.site-head img{width:88px;height:27px}.game-shell{display:block;padding:0 18px;margin:6px auto;max-width:790px}.play-area{max-width:none;display:grid;grid-template-columns:minmax(220px,calc(100svh - 90px)) minmax(170px,1fr);grid-template-rows:auto auto 1fr;gap:14px 22px;align-items:start}.board-frame{grid-column:1;grid-row:1 / 4;padding:9px 9px 0;border-radius:17px}.board-rim{padding:6px;border-radius:12px}.board-frame .frame-footer{height:18px;font-size:4px}.play-heading{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;margin:0;gap:12px}.game-title>strong{font-size:33px}.game-title>span{font-size:7px}.score-row{flex:1}.score-box{min-width:0;padding:8px}.score-box>span{font-size:8px}.game-controls{grid-column:2;grid-row:2;margin:0;gap:6px}.control{min-height:43px;font-size:10px;gap:5px}.control.help{flex-basis:35px}.control>span{font-size:19px}.below-board{grid-column:2;grid-row:3;margin:0;flex-wrap:wrap;align-self:start}.tile{font-size:25px}.tile[data-value="128"],.tile[data-value="256"],.tile[data-value="512"]{font-size:21px}.tile.high{font-size:17px}.storage-warning{grid-column:2;font-size:9px}}
+.tile.merge{z-index:3}@keyframes merge-pop{0%,100%{scale:1;filter:brightness(1)}45%{scale:1.055;filter:brightness(1.15)}}
+
+/* Existing tool row and existing result card only; board geometry stays unchanged. */
+.game-controls .control.board-open{flex:0 0 44px;min-width:44px;min-height:44px;padding:10px;color:#49647e}
+.game-controls .board-open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#end-dialog .end-close{position:absolute;right:13px;top:13px;width:44px;height:44px;min-height:44px;border:1px solid #ffffffbd;background:#e5edf5bf;backdrop-filter:blur(8px);color:#34516b;border-radius:14px;font:400 25px/1 system-ui;cursor:pointer}
+#end-dialog>.eyebrow{padding-right:38px;min-height:20px}
+
+.game-controls .control.undo-icon{flex:0 0 44px;min-width:44px;min-height:44px;padding:10px}
+.game-controls .undo-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* 2048 results: two equally spaced values, readable at narrow widths. */
+.end-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}.end-score>div{display:grid;gap:4px;min-width:0}.end-score>div+div{border-inline-start:1px solid #dae4eb}.game-nav-page-2048 #end-dialog .end-score #end-score,.game-nav-page-2048 #end-dialog .end-score #end-max{max-width:none;text-align:center;white-space:nowrap;line-height:1.12;font-variant-numeric:tabular-nums}
+
+.tile.milestone-2048::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #fff5b6;box-shadow:inset 0 0 12px #fff4b38c;pointer-events:none;animation:plai-2048-milestone .46s ease-out both}@keyframes plai-2048-milestone{to{opacity:0}}@media(prefers-reduced-motion:reduce){.tile.milestone-2048::after{animation:none}}
+</style><link rel="stylesheet" href="game-feedback.css?v=feedback-v71"><script src="game-feedback.js?v=feedback-v71"></script><style data-game-nav-style>/* Shared game navigation. Only named nav elements; no game/board button selectors. */
+:root{--game-nav-breath:8px;--game-nav-height:calc(56px + var(--game-nav-breath) + env(safe-area-inset-top,0px));--game-nav-ink:#34516b}
+.game-nav{box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;height:var(--game-nav-height)!important;min-height:var(--game-nav-height);width:100%;max-width:1440px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + var(--game-nav-breath)) max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));background:transparent!important;border:0!important;box-shadow:none!important;color:var(--game-nav-ink);isolation:isolate}
+.game-nav .game-nav-back,.game-nav .game-nav-brand,.game-nav .game-nav-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--game-nav-ink);font:600 12px/1.3 system-ui,-apple-system,'PingFang SC',sans-serif;white-space:nowrap;position:relative;border-radius:18px;outline-offset:-2px}
+.game-nav .game-nav-back,.game-nav .game-nav-action{gap:6px;padding:0 12px;border:1px solid #ffffffad;background:linear-gradient(145deg,#ffffffa3,#f5f9ff55);box-shadow:inset 0 1px #ffffffb3,0 2px 7px #21466a0b;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .16s,background .16s,box-shadow .16s}
+.game-nav .game-nav-back{justify-self:start}
+.game-nav .game-nav-brand{justify-self:center;grid-column:2;padding:0 4px;background:none;border:0;filter:drop-shadow(0 1px 2px #ffffff70)}
+.game-nav .game-nav-brand img{display:block;width:112px!important;height:auto!important;max-width:none;aspect-ratio:833.25/194.75;object-fit:contain}
+.game-nav .game-nav-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;grid-column:3;min-width:0;justify-self:end}
+.game-nav .game-nav-action{cursor:pointer;flex:none}
+.game-nav .game-nav-action.icon-only{width:44px;padding:0;border-radius:16px}
+.game-nav .nav-glyph{display:block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.game-nav .game-nav-back:hover,.game-nav .game-nav-action:hover{background:#ffffffc2;box-shadow:inset 0 1px white,0 4px 10px #21466a17;transform:translateY(-1px);filter:none}
+.game-nav .game-nav-back:active,.game-nav .game-nav-action:active{transform:translateY(1px) scale(.98)}
+.game-nav a:focus-visible,.game-nav button:focus-visible{outline:3px solid #527dc2;outline-offset:1px}
+.game-nav #sound[aria-pressed='false'] .nav-sound-on,.game-nav #sound[aria-pressed='true'] .nav-sound-off{display:none}
+.game-nav #sound[aria-pressed='true']{color:#236e80;background:#e5f7f4bd}
+@media(max-width:760px){:root{--game-nav-height:calc(44px + var(--game-nav-breath) + env(safe-area-inset-top,0px))}.game-nav{gap:8px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}.game-nav .game-nav-back,.game-nav .game-nav-action{padding:0 9px;font-size:11px;border-radius:15px}.game-nav .nav-glyph{width:19px;height:19px}.game-nav #sound-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.game-nav #sound{width:44px;padding:0}.game-nav-page-jump .game-shell{height:calc(100svh - var(--game-nav-height))}}
+@media(max-width:350px){.game-nav .game-nav-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.game-nav .game-nav-back{width:44px;padding:0}.game-nav [data-leaderboard-link] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-height:480px) and (min-width:480px) and (max-width:900px){:root{--game-nav-breath:4px;--game-nav-height:calc(44px + var(--game-nav-breath) + env(safe-area-inset-top,0px))}}
+@media(prefers-reduced-motion:reduce){.game-nav .game-nav-back,.game-nav .game-nav-action{transition:none}.game-nav .game-nav-back:hover,.game-nav .game-nav-action:hover,.game-nav .game-nav-back:active,.game-nav .game-nav-action:active{transform:none}}
+</style>
+<link rel="icon" type="image/svg+xml" href="/play/favicon.svg?v=favicon-v40">
+<link rel="icon" type="image/png" sizes="32x32" href="/play/favicon-32.png?v=favicon-v40">
+<link rel="icon" type="image/png" sizes="16x16" href="/play/favicon-16.png?v=favicon-v40">
+<link rel="apple-touch-icon" sizes="180x180" href="/play/favicon-180.png?v=favicon-v40">
+<link rel="stylesheet" href="account-component.css?v=rank-settlement-v2"><link rel="stylesheet" href="2048-mobile.css"><link rel="stylesheet" href="2048-coins.css?v=coin-hud-v2"><script src="2048-mobile-layout.js" defer></script><script>try{if(window.parent!==window&&window.parent.location.origin===location.origin)document.documentElement.classList.add("np-embedded")}catch(e){}</script><link rel="stylesheet" href="np-embed.css"></head><body class="game-nav-page-2048"><header class="site-head game-nav"><a class="back game-nav-back" href="/games/" target="_top" aria-label="返回好玩宇宙"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span>好玩宇宙</span></a><a class="brand game-nav-brand" href="/" target="_top" aria-label="NewPlay 首页"><img src="assets/logo-tight.svg" alt="NewPlay" width="112" height="26"></a><div class="game-nav-tools"><button id="sound" class="icon-button game-nav-action" aria-label="开启音效" aria-pressed="false"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4Z"/><g class="nav-sound-on"><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></g><g class="nav-sound-off"><path d="m16 9 5 6m0-6-5 6"/></g></svg><span id="sound-label">音效关</span></button></div></header>
+<main class="game-shell"><section class="intro"><p class="eyebrow">PLAI'S NUMBER PLAYGROUND</p><h1>小小数字。<br><span>大大可能。</span></h1><p class="intro-copy">滑一滑，让相同的数字相遇。<br>合出 2048，还能继续挑战更大的数字。</p><div class="edition"><i></i> 经典 4 × 4 <span>·</span> 免费单机</div><div class="plai-scene" aria-hidden="true"><div class="orbit"></div><div class="scene-pedestal"></div><img src="assets/plai-jump/plai-celebrate.webp" alt=""><span class="floating-num n-one">2</span><span class="floating-num n-two">4</span><span class="plai-speech" id="plai-speech">这一步，会有新可能。</span></div></section>
+<section class="play-area" aria-label="普莱2048游戏"><div class="play-heading"><div class="game-title"><img class="mobile-plai" src="assets/plai-jump/plai-celebrate.webp" alt="普莱"><span>PLAI</span><strong>2048<span class="title-dot">.</span></strong></div><div class="score-row"><div class="score-box"><span>本局分数</span><strong id="score">0</strong><b id="score-delta" aria-hidden="true"></b></div><div class="score-box best np-record-box"><strong id="best" hidden aria-hidden="true">0</strong><div class="np-record-comparison"><div><span data-personal-label>个人纪录</span><strong data-personal-record>—</strong></div><div><span>全网纪录</span><strong data-global-record>—</strong></div></div></div><div class="np-2048-coin-box" data-2048-coin role="group" aria-label="NewCoin 积分余额暂不可用"><img src="assets/newcoin.svg" width="20" height="20" alt=""><strong data-2048-balance>—</strong><small data-2048-preview hidden></small></div></div></div>
+<div class="board-frame"><div class="board-rim"><div id="board" class="board" tabindex="0" role="application" aria-label="2048棋盘，滑动或使用方向键移动"><div class="slots" aria-hidden="true"></div><div id="tiles" class="tiles"></div></div></div><div class="frame-footer"><span class="np-record-gap" data-record-gap></span><span class="board-lights" aria-hidden="true">● ● ●</span></div></div>
+<div class="game-controls"><button id="undo" class="control undo-icon" type="button" aria-label="撤销一步" title="撤销一步" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 0 14" transform="translate(0 -3)"/></svg></button><button id="restart" class="control new-game"><span aria-hidden="true">↻</span> 新的一局</button><button id="board-open" class="control board-open" type="button" data-board-open aria-label="查看排行榜" title="排行榜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0V3Zm0 2H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4m-4 1v5m-4 3h8m-6-3h4v3"/></svg></button><button id="help" class="control help" aria-label="玩法说明">?</button></div><div class="below-board"><p id="hint">滑动棋盘，合并相同数字</p><span id="milestone">里程碑 2048</span></div><p id="live" class="sr-only" aria-live="polite"></p><p id="storage-warning" class="storage-warning" hidden>当前浏览器无法保存，离开后本局可能丢失。</p></section>
+<aside class="side-note"><span class="vertical-type">ONE MORE LITTLE POSSIBILITY.</span><div class="mini-goal"><span>下一档方块</span><strong id="next-goal">4</strong><p>不着急。<br>留一点空间给惊喜。</p></div></aside></main>
+<footer class="site-foot"><span>NewPlay, Play New.</span></footer>
+<dialog id="help-dialog"><button class="close" data-close="help-dialog" aria-label="关闭玩法说明">×</button><p class="eyebrow">SMALL MOVE. NEW POSSIBILITY.</p><h2>让相同的数字相遇。</h2><div class="how-demo" aria-hidden="true"><span>2</span><b>+</b><span>2</span><b>→</b><span>4</span></div><p>向一个方向滑动棋盘。相同数字碰在一起，就会合成两倍的数字。</p><p>每次有效移动会出现一个新方块。合出 <strong>2048</strong> 不会结束，还能继续合并。</p><p class="fine">电脑：方向键或 WASD。手机：在棋盘上滑动。每个方块每步只能合并一次；四个方向都走不动时，才结算本局。可撤销上一次有效移动，撤销后再走仍按同一规则计分；已结算的局不可撤销。游客进度保存在本机；登录后新局自动保存个人最佳，榜单公开昵称。</p><button class="primary" data-close="help-dialog">知道了，开始玩</button></dialog>
+<dialog id="restart-dialog"><button class="close" data-close="restart-dialog" aria-label="取消重新开始">×</button><p class="eyebrow">A FRESH LITTLE START</p><h2>开启新的一局？</h2><p>当前棋盘进度会被替换，已确认纪录不受影响。</p><div class="dialog-actions"><button class="secondary" data-close="restart-dialog">接着玩</button><button id="confirm-restart" class="primary">开始新局</button></div></dialog>
+<dialog id="end-dialog"><button id="end-close" class="np-account-close end-close" type="button" aria-label="关闭结算，返回棋盘">×</button><p class="eyebrow" id="end-kicker">ROUND COMPLETE</p><h2 id="end-title">本局结束</h2><p id="end-copy">棋盘已经走不动了。</p><div class="end-score"><div><span>本局分数</span><strong id="end-score">0</strong></div><div><span>最大方块</span><strong id="end-max">0</strong></div></div><div class="np-2048-end-coins" data-2048-end-coins hidden><img src="assets/newcoin.svg" width="20" height="20" alt=""><span>本局 NewCoin</span><strong></strong><small></small></div><div class="dialog-actions"><button type="button" class="primary" data-guest-save hidden>保存成绩并领取</button><button id="end-new" class="primary">再玩一局</button></div><button id="end-undo" class="text-button">撤销一步，再试一次</button></dialog><script src="account-component.js?v=snake-rank-1" defer></script><script src="game-progress.js" defer></script><script src="record-comparison.js?v=personal-record-v66" defer></script><script src="jump-guest-claim.js?v=2048-rewards-v1" defer></script><script src="original-ranking.js?v=2048-rewards-v1" defer></script><script src="game-account-client.js?v=2048-rewards-v1" defer></script><script>/* PLAI 2048: deterministic, dependency-free classic rules. No network or storage. */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Plai2048Engine = api;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+  const SIZE = 4, VERSION = 1, MAX_TILE = 2 ** 52;
+  const DIRECTIONS = Object.freeze(['left', 'right', 'up', 'down']);
+  function validBoard(board) {
+    return Array.isArray(board) && board.length === 16 && Array.from({ length: 16 }, (_, i) => i).every(i =>
+      Object.prototype.hasOwnProperty.call(board, i) && Number.isSafeInteger(board[i]) &&
+      (board[i] === 0 || (board[i] >= 2 && board[i] <= MAX_TILE && 2 ** Math.round(Math.log2(board[i])) === board[i])));
+  }
+  function requireBoard(board) { if (!validBoard(board)) throw new TypeError('Expected 16 tiles, each zero or a safe power of two.'); }
+  function requireDirection(direction) { if (!DIRECTIONS.includes(direction)) throw new TypeError('Direction must be left, right, up or down.'); }
+  function lineIndices(direction, line) {
+    return Array.from({ length: SIZE }, (_, position) => {
+      if (direction === 'left') return line * SIZE + position;
+      if (direction === 'right') return line * SIZE + SIZE - 1 - position;
+      if (direction === 'up') return position * SIZE + line;
+      return (SIZE - 1 - position) * SIZE + line;
+    });
+  }
+  function move(board, direction) {
+    requireBoard(board); requireDirection(direction);
+    const result = Array(16).fill(0), movements = [], merges = [];
+    let scoreDelta = 0;
+    for (let line = 0; line < SIZE; line++) {
+      const indices = lineIndices(direction, line);
+      const tiles = indices.filter(i => board[i] !== 0).map(i => ({ index: i, value: board[i] }));
+      let destination = 0;
+      for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i], next = tiles[i + 1], to = indices[destination++];
+        if (next && next.value === tile.value) {
+          const value = tile.value * 2;
+          if (!Number.isSafeInteger(value) || !Number.isSafeInteger(scoreDelta + value)) throw new RangeError('Tile or score exceeds safe integer range.');
+          result[to] = value;
+          scoreDelta += value;
+          movements.push({ from: tile.index, to, value: tile.value, merged: true }, { from: next.index, to, value: next.value, merged: true });
+          merges.push({ from: [tile.index, next.index], to, value });
+          i++; // A newly merged tile can never merge again within the same move.
+        } else {
+          result[to] = tile.value;
+          movements.push({ from: tile.index, to, value: tile.value, merged: false });
+        }
+      }
+    }
+    return { board: result, moved: result.some((v, i) => v !== board[i]), scoreDelta, movements, merges };
+  }
+  function randomUnit(rng) {
+    const value = rng();
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError('RNG must return a number in [0,1).');
+    return value;
+  }
+  function spawn(board, rng = Math.random) {
+    requireBoard(board);
+    if (typeof rng !== 'function') throw new TypeError('RNG must be a function.');
+    const result = board.slice(), empty = [];
+    board.forEach((value, index) => { if (value === 0) empty.push(index); });
+    if (!empty.length) return { board: result, spawned: null };
+    // First random draw chooses the empty cell uniformly; second chooses 2/4.
+    const index = empty[Math.floor(randomUnit(rng) * empty.length)];
+    const value = randomUnit(rng) < 0.9 ? 2 : 4;
+    result[index] = value;
+    return { board: result, spawned: { index, value } };
+  }
+  function won(board) { requireBoard(board); return board.some(value => value >= 2048); }
+  function gameOver(board) {
+    requireBoard(board);
+    if (board.some(value => value === 0)) return false;
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+      const i = r * SIZE + c;
+      if ((c < SIZE - 1 && board[i] === board[i + 1]) || (r < SIZE - 1 && board[i] === board[i + SIZE])) return false;
+    }
+    return true;
+  }
+  function validateState(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value) || value.version !== VERSION || !validBoard(value.board) ||
+        !Number.isSafeInteger(value.score) || value.score < 0 || value.score % 4 !== 0 ||
+        !Number.isSafeInteger(value.moves) || value.moves < 0 || typeof value.continued !== 'boolean') return null;
+    // Strip unknown fields so callers cannot accidentally persist private input or UI data.
+    return { version: VERSION, board: value.board.slice(), score: value.score, moves: value.moves, continued: value.continued };
+  }
+  function newGame(rng = Math.random) {
+    const first = spawn(Array(16).fill(0), rng);
+    const second = spawn(first.board, rng);
+    return { version: VERSION, board: second.board, score: 0, moves: 0, continued: false };
+  }
+  function turn(value, direction, rng = Math.random) {
+    const state = validateState(value);
+    if (!state) throw new TypeError('Invalid game state.');
+    const movement = move(state.board, direction);
+    if (!movement.moved) return { ...movement, state, spawned: null };
+    const score = state.score + movement.scoreDelta;
+    if (!Number.isSafeInteger(score) || state.moves === Number.MAX_SAFE_INTEGER) throw new RangeError('State counters exceed safe integer range.');
+    const addition = spawn(movement.board, rng);
+    return { ...movement, board: addition.board.slice(), state: { ...state, board: addition.board, score, moves: state.moves + 1 }, spawned: addition.spawned };
+  }
+  function loadState(text) {
+    if (typeof text !== 'string' || text.length > 8192) return null;
+    try { return validateState(JSON.parse(text)); } catch (_) { return null; }
+  }
+  function serializeState(state) {
+    const canonical = validateState(state);
+    if (!canonical) throw new TypeError('Invalid game state.');
+    return JSON.stringify(canonical);
+  }
+  return Object.freeze({ SIZE, VERSION, DIRECTIONS, MAX_TILE, validBoard, move, spawn, won, gameOver, validateState, newGame, turn, loadState, serializeState });
+});
+
+(function(root,factory){
+  const moduleApi=factory();
+  if(typeof module==='object'&&module.exports) module.exports=moduleApi;
+  else if(root.document)root.NewPlay2048Coins=moduleApi.mount(root);
+})(typeof window==='object'?window:globalThis,function(){
+  'use strict';
+  const schedule=Object.freeze([[256,1],[512,2],[1024,3],[2048,4]].map(Object.freeze));
+  const valid=n=>Number.isSafeInteger(n)&&n>=0;
+  const peak=board=>Array.isArray(board)?Math.max(0,...board.filter(valid)):0;
+  const earned=board=>schedule.filter(([tile])=>tile<=peak(board));
+  function track(){
+    let total=0, witnessed=new Set();
+    return {
+      total:()=>total,
+      sync(board,merges=[]){
+        const reached=earned(board);
+        total=reached.reduce((a,[,reward])=>a+reward,0);
+        const first=reached.filter(([tile])=>!witnessed.has(tile)&&merges.some(m=>m.value===tile));
+        reached.forEach(([tile])=>witnessed.add(tile));
+        return {total,first:first.map(([tile,reward])=>({tile,reward,index:merges.find(m=>m.value===tile).to}))};
+      },
+      reset(board){witnessed.clear();return this.sync(board);},
+      snapshot(){return{total,witnessed:[...witnessed]};},
+      restore(saved){total=saved?.total||0;witnessed=new Set(saved?.witnessed||[]);}
+    };
+  }
+  function mount(view){
+    const doc=view.document, box=doc.querySelector('[data-2048-coin]');
+    if(!box)return undefined;
+    const count=box.querySelector('[data-2048-balance]'),preview=box.querySelector('[data-2048-preview]');
+    const result=doc.querySelector('[data-2048-end-coins]'),resultCount=result?.querySelector('strong');
+    const icon=box.querySelector('img');
+    const coin=track(), reduced=view.matchMedia('(prefers-reduced-motion: reduce)');
+    let api=null, scope=null, balance=null, identity=0, epoch=0, round=0, claimable=false, ranked=false, mode='', flightOps=new Set();
+    const safeScope=x=>typeof x==='string'&&x.length>0;
+    function paint(){
+      const total=coin.total();
+      count.textContent=valid(balance)?String(balance):'—';
+      const label=mode==='confirmed'?'入账成功':mode==='pending'?'确认中':mode==='unconfirmed'?'未确认':claimable?'待领取':'仅本机预览';
+      preview.textContent=total?('+'+total):'';
+      preview.hidden=total===0||mode==='confirmed';
+      const summary=coin.total()>0?'，本局 '+coin.total()+' '+label:'';
+      box.setAttribute('aria-label','NewCoin '+(valid(balance)?balance:'积分余额暂不可用')+summary);
+      if(result){result.hidden=!total;if(resultCount)resultCount.textContent=total?'+'+total:'';}
+      if(result){const phase=result.querySelector('small');if(phase)phase.textContent=total?label:'';}
+    }
+    function stop(){
+      for(const f of flightOps){f.animation.cancel();f.node.remove();}
+      flightOps.clear();box.classList.remove('coin-bump');
+    }
+    function pulse(){
+      if(reduced.matches)return;
+      box.classList.remove('coin-bump');void box.offsetWidth;box.classList.add('coin-bump');
+    }
+    function fly(index,amount){
+      if(reduced.matches||doc.hidden)return;
+      const source=doc.querySelector('#tiles [data-index="'+index+'"]');
+      const start=source?.getBoundingClientRect(),end=icon.getBoundingClientRect();
+      if(!start?.width||!end.width)return;
+      const sx=start.left+start.width/2,sy=start.top+start.height/2,ex=end.left+end.width/2,ey=end.top+end.height/2;
+      const n=doc.createElement('span');n.className='np-2048-coin-fly';n.setAttribute('aria-hidden','true');
+      const i=icon.cloneNode(false),value=doc.createElement('b');
+      value.textContent='+'+amount;n.append(i,value);n.style.left=sx+'px';n.style.top=sy+'px';doc.body.append(n);
+      const dx=ex-sx,dy=ey-sy;
+      if(typeof n.animate!=='function'){n.remove();return;}
+      const a=n.animate([
+        {transform:'translate(-50%,-50%) scale(.8)',opacity:.45,offset:0},
+        {transform:'translate(calc(-50% + '+dx*.12+'px),calc(-50% - 22px)) scale(1.05)',opacity:1,offset:.12},
+        {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.45)',opacity:.75,offset:1}
+      ],{duration:535,easing:'cubic-bezier(.25,.08,.22,1)'});
+      const op={animation:a,node:n};flightOps.add(op);
+      const endFlight=()=>{if(!flightOps.delete(op))return;n.remove();};
+      a.onfinish=()=>{endFlight();pulse();};a.oncancel=endFlight;
+    }
+    async function refresh(){
+      if(!api)return;
+      const request=++epoch;
+      let results;try{results=await Promise.allSettled([api.session(),api.coins()]);}catch{return;}
+      if(request!==epoch)return;
+      const [s,r]=results,sess=s.status==='fulfilled'?s.value:null,coins=r.status==='fulfilled'?r.value:null;
+      const current=sess?.authenticated===true?sess.user?.viewerScope:null;
+      if(!safeScope(current)){scope=null;balance=null;paint();return;}
+      if(coins?.viewerScope!==current||!valid(coins.balance)){
+        if(scope!==current){balance=null;scope=null;}
+        paint();return;
+      }
+      scope=current;balance=coins.balance;paint();
+    }
+    function clearIdentity(event){
+      epoch++;identity++;scope=null;balance=null;
+      if(event?.type!=='newplay:account-ready')claimable=false;
+      if(mode==='confirmed')mode='';
+      stop();paint();void refresh();
+    }
+    for(const e of ['newplay:account-ready','newplay:account-cleared','newplay:account-deleted'])doc.addEventListener(e,clearIdentity);
+    doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop();});
+    view.addEventListener('pagehide',stop);
+    reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
+    return Object.freeze({
+      total:coin.total, snapshot:()=>({coin:coin.snapshot(),claimable,ranked,mode}),
+      sync(board,merges=[],onReward){
+        const out=coin.sync(board,merges);paint();
+        if(out.first.length&&!doc.hidden&&!doc.querySelector('dialog[open]')){
+          out.first.forEach(({reward,index})=>fly(index,reward));
+          if(typeof onReward==='function')onReward(out.first);
+        }
+        return out;
+      },
+      restore(saved,board){round++;stop();coin.restore(saved?.coin);claimable=!!saved?.claimable;ranked=!!saved?.ranked;mode=saved?.mode||'';coin.sync(board);paint();},
+      rewind(board){stop();coin.sync(board);paint();},
+      reset(board,rankedRound=false){round++;stop();coin.reset(board);mode='';claimable=false;ranked=Boolean(rankedRound);paint();},
+      setClaimable(on){claimable=Boolean(on);paint();},
+      pending(){if(coin.total()>0){mode='pending';paint();}},
+      unconfirmed(){if(coin.total()>0){mode='unconfirmed';paint();}},
+      async confirm(coins,viewerScope){
+        const ticket=identity, activeRound=round;
+        if(!safeScope(viewerScope)||!valid(coins?.balance)){await refresh();return;}
+        if(scope!==viewerScope)await refresh();
+        if(ticket!==identity||scope!==viewerScope)return;
+        epoch++;
+        balance=coins.balance;
+        if(activeRound===round&&(coins.credited>0||coins.earned>0||mode==='pending')){claimable=false;mode='confirmed';}
+        paint();
+      },
+      configure(service){api=service;void refresh();},refresh
+    });
+  }
+  return {schedule,earned,track,mount};
+});
+
+(()=>{'use strict';
+const E=window.Plai2048Engine,$=s=>document.querySelector(s),KEY='newplay.2048.v1',PREF='newplay.2048.sound.v1';
+if(!E){$('#hint').textContent='游戏未能载入，请刷新重试。';return;}
+let state=null,best=0,previous=null,animating=false,pending=null,timer=null,soundOn=false,pointer=null,highest=0;
+let rankRun=null,casualSnapshot=null;const dismissedEnds=new Set();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+try{state=E.loadState(localStorage.getItem(KEY));soundOn=localStorage.getItem(PREF)==='on';}catch(e){$('#storage-warning').hidden=false;}
+if(!Number.isSafeInteger(best)||best<0)best=0;if(!state||!state.board.some(v=>v>0))state=E.newGame();highest=Math.max(...state.board);
+const slotRoot=$('.slots');for(let i=0;i<16;i++){const n=document.createElement('div');n.className='slot';slotRoot.append(n);}
+function save(){if(rankRun)return;try{localStorage.setItem(KEY,E.serializeState(state));}catch(e){$('#storage-warning').hidden=false;}}
+function format(n){return n.toLocaleString('en-US');}
+function position(index){const gap=innerWidth<=760?8:10,w=$('#board').clientWidth,size=(w-gap*3)/4;return `translate3d(${(index%4)*(size+gap)}px,${Math.floor(index/4)*(size+gap)}px,0)`;}
+function render(spawned=null,merged=[],milestone=false){const root=$('#tiles');root.replaceChildren();state.board.forEach((value,i)=>{if(!value)return;const n=document.createElement('div');n.className='tile'+(value>=1024?' high':'')+(value>=2048?' legendary':'')+(spawned===i?' spawn':'')+(merged.includes(i)?' merge':'')+(milestone&&value===2048&&merged.includes(i)?' milestone-2048':'');n.dataset.index=i;n.dataset.value=value;if(value>=10000){const gap=innerWidth<=760?8:10,cell=($('#board').clientWidth-gap*3)/4;n.style.fontSize=Math.min(innerWidth<=370?20:innerWidth<=760?23:28,(cell-10)/(String(value).length*.61))+'px';}n.style.transform=position(i);n.setAttribute('aria-label',`第${Math.floor(i/4)+1}行第${i%4+1}列，${value}`);const v=document.createElement('span');v.textContent=value;n.append(v);root.append(n);});$('#score').textContent=format(state.score);$('#best').textContent=format(best);for(const id of ['#score','#best']){const n=$(id),len=n.textContent.length;n.style.fontSize=Math.min(innerWidth<=370?20:innerWidth<=760?22:23,(n.clientWidth||90)/(len*.62))+'px';}$('#undo').disabled=!!rankRun?.ended||!previous||animating;$('#undo').title=rankRun?.ended?'本局已结算':'撤销一步';$('#restart').disabled=false;const max=Math.max(...state.board);$('#next-goal').textContent=format(max*2);$('#milestone').textContent=max>=2048?'最大方块 '+format(max):'里程碑 2048';}
+const coins=window.NewPlay2048Coins;
+const feedback=window.NewPlayGameFeedback?.create({surface:$('#board'),soundEnabled:()=>soundOn});
+let feedbackPeak=highest,feedbackEpoch=0;
+function unlockFeedback(event){if(event?.isTrusted)feedback?.unlock(event);}
+function moveFeedback(result,input){const value=Math.max(2,...result.merges.map(m=>m.value)),max=Math.max(...state.board);const cue=!result.scoreDelta?'tile-move':feedbackPeak<2048&&max>=2048?'tile-win':max>feedbackPeak&&max>=128?'tile-milestone':'tile-merge';feedbackPeak=Math.max(feedbackPeak,max);return{cue,value,input,epoch:feedbackEpoch};}
+function deliverFeedback({cue,value,input,epoch},hasCoin=false){if(epoch!==feedbackEpoch||document.hidden||document.querySelector('dialog[open]'))return;feedback?.play(hasCoin?'jump-coin':cue,{value});feedback?.flash(cue);if(input==='touch'&&cue!=='tile-move'&&value>=32)feedback?.haptic(cue,input);}
+function parkFeedback(){feedbackEpoch++;feedback?.stop();}
+function updateSound(){const b=$('#sound');b.setAttribute('aria-pressed',String(soundOn));b.setAttribute('aria-label',soundOn?'关闭音效':'开启音效');$('#sound-label').textContent=soundOn?'音效开':'音效关';}
+function announce(){const max=Math.max(...state.board);if(max>highest&&max>=128){highest=max;if(!reduced.matches){document.body.classList.remove('pulse');void document.body.offsetWidth;document.body.classList.add('pulse');}$('#plai-speech').textContent=max===2048?'2048 达成，继续合！':'漂亮！已经合到 '+format(max)+'。';}$('#live').textContent=`分数 ${state.score}，最大方块 ${max}。`;}
+function endCheck({restoring=false}={}){if(!E.gameOver(state.board)||dismissedEnds.has('over')||$('#end-dialog').open||(!restoring&&rankRun?.ended))return;const score=$('#end-score'),max=$('#end-max');score.textContent=format(state.score);max.textContent=format(Math.max(...state.board));score.style.fontSize=max.style.fontSize=Math.min(26,Math.floor(145/Math.max(score.textContent.length,max.textContent.length)))+'px';$('#end-undo').hidden=!!rankRun||!previous;$('#end-dialog').showModal();if(!restoring)window.NewPlayRanking?.onEnd();}
+function complete(result,entry){animating=false;timer=null;render(result.spawned?.index,result.merges.map(m=>m.to),entry.cue==='tile-win');const rewards=coins?.sync(state.board,result.merges);if(entry.cue!=='tile-move')deliverFeedback(entry,Boolean(rewards?.first.length));announce();endCheck();if(pending&&!document.querySelector('dialog[open]')){const next=pending;pending=null;move(next.dir,next.input);}else pending=null;}
+function move(dir,input=null){if(window.NewPlayRanking?.pending||document.querySelector('dialog[open]'))return;if(animating){pending={dir,input};return;}if(rankRun?.ended)return;const rngBefore=rankRun?.getRngState();const result=E.turn(state,dir,rankRun?.rng);if(!result.moved){$('#hint').textContent='这个方向没有空间，换个方向试试。';endCheck();return;}previous=E.validateState(state);state=result.state;if(rankRun){rankRun.previousRng=rngBefore;rankRun.directions.push(dir);emitProgress();}save();$('#hint').textContent=innerWidth<=760?'滑动棋盘，合并相同数字':'方向键 / WASD，合并相同数字';const amount=result.scoreDelta;if(amount){$('#score-delta').textContent='+'+amount;$('#score-delta').classList.remove('pop');void $('#score-delta').offsetWidth;$('#score-delta').classList.add('pop');}const entry=moveFeedback(result,input);if(entry.cue==='tile-move')deliverFeedback(entry);animating=true;$('#undo').disabled=true;result.movements.forEach(m=>{const n=$(`#tiles [data-index="${m.from}"]`);if(n){n.style.transform=position(m.to);if(m.merged)n.style.zIndex=2;}});if(reduced.matches)complete(result,entry);else timer=setTimeout(()=>complete(result,entry),145);}
+function newGame(){if(window.NewPlayRanking?.begin)return window.NewPlayRanking.begin();return resetLocalRound();}
+function undo(){if(!previous||animating||rankRun?.ended||window.NewPlayRanking?.pending||document.querySelector('dialog[open]'))return;state=previous;previous=null;pending=null;if(rankRun){rankRun.setRngState(rankRun.previousRng);rankRun.directions.pop();rankRun.previousRng=null;}save();render();coins?.rewind(state.board);emitProgress();$('#hint').textContent='回到上一步。再想一个新方向。';$('#board').focus({preventScroll:true});}
+function resetLocalRound(){if(rankRun)return;dismissedEnds.clear();clearTimeout(timer);animating=false;pending=null;previous=null;state=E.newGame();highest=Math.max(...state.board);feedbackPeak=highest;feedback?.stop();coins?.reset(state.board);save();render();$('#plai-speech').textContent='这一步，会有新可能。';$('#hint').textContent=innerWidth<=760?'滑动棋盘，合并相同数字':'方向键 / WASD，合并相同数字';$('#board').focus({preventScroll:true});}
+$('#board').addEventListener('pointerdown',e=>{if(!e.isPrimary){pointer=null;return;}if(e.button!==0)return;unlockFeedback(e);pointer={id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType};$('#board').setPointerCapture(e.pointerId);$('#board').focus({preventScroll:true});});
+$('#board').addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y,input=e.isTrusted?(e.pointerType||pointer.type):null;unlockFeedback(e);pointer=null;const limit=Math.max(18,$('#board').clientWidth*.045);if(Math.max(Math.abs(dx),Math.abs(dy))<limit)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'),input);});
+$('#board').addEventListener('pointercancel',()=>{pointer=null;});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const dirs={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};const d=dirs[e.key]||dirs[e.key.toLowerCase()];if(!d||!e.target.closest('.play-area'))return;e.preventDefault();if(e.repeat&&animating)return;unlockFeedback(e);move(d,e.isTrusted?'keyboard':null);});
+function dismissEnd(){parkFeedback();dismissedEnds.add('over');pending=null;pointer=null;$('#end-dialog').close();$('#board').focus({preventScroll:true});}
+$('#end-close').onclick=dismissEnd;$('#end-dialog').addEventListener('cancel',e=>{e.preventDefault();dismissEnd();});
+$('#undo').onclick=undo;$('#restart').onclick=()=>{if(animating)return;parkFeedback();if(state.moves)$('#restart-dialog').showModal();else newGame();};$('#confirm-restart').onclick=()=>{$('#restart-dialog').close();newGame();};$('#help').onclick=()=>{parkFeedback();$('#help-dialog').showModal();};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.close).close();$('#board').focus({preventScroll:true});});$('#sound').onclick=e=>{parkFeedback();soundOn=!soundOn;updateSound();if(soundOn)unlockFeedback(e);try{localStorage.setItem(PREF,soundOn?'on':'off');}catch(e){}if(soundOn&&e?.isTrusted)feedback?.play('sound-on');};$('#end-new').onclick=()=>{$('#end-dialog').close();newGame();};$('#end-undo').onclick=()=>{$('#end-dialog').close();undo();};
+// Dialogs opened by shared account/ranking code can interrupt feedback too.
+if(typeof MutationObserver==='function')new MutationObserver(changes=>{if(changes.some(({target})=>target.tagName==='DIALOG'&&target.id!=='end-dialog'))parkFeedback();}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+document.addEventListener('newplay:account-open',parkFeedback);
+new ResizeObserver(()=>{if(!animating)render();}).observe($('#board'));document.addEventListener('visibilitychange',()=>{if(document.hidden){save();pointer=null;pending=null;parkFeedback();}});window.addEventListener('pagehide',()=>{save();pointer=null;pending=null;parkFeedback();});updateSound();coins?.reset(state.board);render();save();$('#hint').textContent=innerWidth<=760?'滑动棋盘，合并相同数字':'方向键 / WASD，合并相同数字';$('#board').focus({preventScroll:true});endCheck();
+function seeded(seed){
+  let a=seed>>>0;
+  return {rng:()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;},
+    getRngState:()=>a,setRngState:v=>{a=v;}};
+}
+function runProgress(){return rankRun?{directions:rankRun.directions.slice(),ended:E.gameOver(state.board),moves:state.moves,maxTile:Math.max(...state.board)}:null;}
+function emitProgress(){if(rankRun&&typeof CustomEvent==='function')document.dispatchEvent?.(new CustomEvent('newplay:2048-run-change',{detail:runProgress()}));}
+function attachRank(seed,directions,{ended=false,restoring=false}={}){
+  if(rankRun||animating||!Number.isInteger(seed)||!Array.isArray(directions)||directions.length>20000)throw Error('Cannot enter ranking');
+  const random=seeded(seed);
+  let next=E.newGame(random.rng), older=null, previousRng=null;
+  for(const dir of directions){
+    if(!['left','right','up','down'].includes(dir)||E.gameOver(next.board))throw Error('Invalid replay move');
+    const before=random.getRngState(), result=E.turn(next,dir,random.rng);
+    if(!result.moved)throw Error('Invalid replay move');
+    older=E.validateState(next);previousRng=before;next=result.state;
+  }
+  if(ended&&!E.gameOver(next.board))throw Error('Replay has not ended');
+  if(restoring&&$('#end-dialog').open)$('#end-dialog').close(); // supersede an older offline board
+  casualSnapshot={state:E.validateState(state),previous,best,highest,feedbackPeak,coinState:coins?.snapshot()};
+  dismissedEnds.clear();rankRun={...random,directions:directions.slice(),ended:Boolean(ended),previousRng};
+  state=next;feedbackPeak=highest=Math.max(...state.board);
+  feedback?.stop();previous=older;pending=null;coins?.reset(state.board,true);render();
+  $('#hint').textContent='滑动棋盘，合并相同数字';$('#board').focus({preventScroll:true});
+  if(restoring&&ended)endCheck({restoring:true});
+}
+window.NewPlayOriginal2048=Object.freeze({
+  resetLocal(){if(rankRun)this.leave();resetLocalRound();},
+  enter(seed){attachRank(seed,[]);},
+  restoreReplay(seed,directions,{ended=false}={}){attachRank(seed,directions,{ended,restoring:true});},
+  progress:runProgress,
+  finish(){if(!rankRun||animating)throw Error('Wait for move');rankRun.ended=true;$('#undo').disabled=true;$('#undo').title='本局已结算';return{score:state.score,directions:rankRun.directions.slice()};},
+  leave(){if(!rankRun)return;clearTimeout(timer);timer=null;animating=false;pending=null;
+    ({state,previous,best,highest,feedbackPeak}=casualSnapshot);coins?.restore(casualSnapshot.coinState,state.board);
+    feedback?.stop();rankRun=null;casualSnapshot=null;render();$('#hint').textContent='继续休闲游戏';
+  },
+  snapshot(){return{ranked:!!rankRun,score:state.score,ended:!!rankRun?.ended,moves:state.moves,maxTile:Math.max(...state.board)};}
+});
+})();
+</script></body></html>

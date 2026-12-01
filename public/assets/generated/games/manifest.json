@@ -1,24 +1,19 @@
 {
   "images": {
     "puzzle-2048-wide": {
-      "file": "puzzle-2048-wide.webp",
-      "url": "https://visionary.beer/api/generations/7ba5dd72-bd07-4a5c-996f-c6bfa1db1495/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiN2JhNWRkNzItYmQwNy00YTVjLTk5NmYtYzZiZmExZGIxNDk1IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzM4MDUsImV4cCI6MTc5NTc0MTAwNX0.SQVZSJ7M9IWCZA44wuWQedcoK5pFj_8GBBZPe9NH4ek"
+      "file": "puzzle-2048-wide.webp"
     },
     "lieflat-dorm-wide": {
-      "file": "lieflat-dorm-wide.webp",
-      "url": "https://visionary.beer/api/generations/e5025786-ee59-459d-9646-bf970b10d110/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiZTUwMjU3ODYtZWU1OS00NTlkLTk2NDYtYmY5NzBiMTBkMTEwIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzM4MDcsImV4cCI6MTc5NTc0MTAwN30.ruqCRijF9DuFxwHekgRdjzNCJ_PnQj2cUGteoUYj9t0"
+      "file": "lieflat-dorm-wide.webp"
     },
     "jump-sky-wide": {
-      "file": "jump-sky-wide.webp",
-      "url": "https://visionary.beer/api/generations/e6b44775-8641-4bc9-851c-e9f302bd3975/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiZTZiNDQ3NzUtODY0MS00YmM5LTg1MWMtZTlmMzAyYmQzOTc1IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzM4MTAsImV4cCI6MTc5NTc0MTAxMH0.WQhGCWcgq0uullGlXKNntyYoKpMostJWwuDRztmvGFI"
+      "file": "jump-sky-wide.webp"
     },
     "hub-universe-hero": {
-      "file": "hub-universe-hero.webp",
-      "url": "https://visionary.beer/api/generations/dac3e5e0-8ba1-4f51-9264-8668c0c8bd66/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiZGFjM2U1ZTAtOGJhMS00ZjUxLTkyNjQtODY2OGMwYzhiZDY2IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzM4MTEsImV4cCI6MTc5NTc0MTAxMX0.q_UVttGPlYBdLzFR3RTrw-EFHxqfzoKrSvM_xn_7XHc"
+      "file": "hub-universe-hero.webp"
     },
     "classic-club-wide": {
-      "file": "classic-club-wide.webp",
-      "url": "https://visionary.beer/api/generations/6b306eca-6a36-43d1-a833-dc20f263e7cc/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiNmIzMDZlY2EtNmEzNi00M2QxLWE4MzMtZGMyMGYyNjNlN2NjIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzM4MTEsImV4cCI6MTc5NTc0MTAxMX0.oCC8bPioSRInaZW6GSgVwOv6VIetoC-XRwYuqGBkudA"
+      "file": "classic-club-wide.webp"
     }
   },
   "videos": {

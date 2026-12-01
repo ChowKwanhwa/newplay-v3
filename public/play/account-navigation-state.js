@@ -1,0 +1,14 @@
+(()=>{'use strict';
+// Cosmetic hint only. Never an authentication credential or remembered-account identity.
+const KEY='newplay.game-session-visual.v1',LOGOUT='newplay.game-session-logout.v1',MAX_AGE=300000,root=document.documentElement;
+const approved=k=>typeof k==='string'&&/^plai-avatar-(00[1-9]|0[12][0-9]|030)$/.test(k);
+const logoutVersion=()=>{try{return localStorage.getItem(LOGOUT)||'';}catch{return '';}};
+function read(){try{const h=JSON.parse(sessionStorage.getItem(KEY)),age=Date.now()-h.checkedAt;if(!h||!approved(h.avatarKey)||!Number.isSafeInteger(h.checkedAt)||age<0||age>MAX_AGE||h.logoutVersion!==logoutVersion())return null;return h;}catch{return null;}}
+function pending(){const h=read();root.dataset.npSession='pending';root.dataset.npSessionVisual=h?'avatar':'neutral';if(h)root.style.setProperty('--np-session-avatar','url("/play/assets/game-avatars/'+h.avatarKey+'.webp")');else root.style.removeProperty('--np-session-avatar');}
+function confirmed(user){if(!approved(user?.avatarKey))throw Error('invalid_avatar');try{sessionStorage.setItem(KEY,JSON.stringify({avatarKey:user.avatarKey,checkedAt:Date.now(),logoutVersion:logoutVersion()}));}catch{}root.dataset.npSession='authenticated';delete root.dataset.npSessionVisual;root.style.removeProperty('--np-session-avatar');}
+function guest(broadcast=false){try{sessionStorage.removeItem(KEY);}catch{}root.dataset.npSession='guest';delete root.dataset.npSessionVisual;root.style.removeProperty('--np-session-avatar');if(broadcast)try{localStorage.setItem(LOGOUT,Date.now()+':'+crypto.randomUUID());}catch{}}
+function controller({session,onChange}){let state={phase:'pending',user:null,error:false},epoch=0,flight=null;const emit=()=>onChange(state);function accept(user){if(!approved(user?.avatarKey)||typeof user.nickname!=='string')throw Error('invalid_session');epoch++;flight=null;state={phase:'authenticated',user,error:false};confirmed(user);emit();return state;}function clear(broadcast=false){epoch++;flight=null;state={phase:'guest',user:null,error:false};guest(broadcast);emit();return state;}
+function refresh(){if(flight)return flight;const version=++epoch;state={phase:'pending',user:null,error:false};pending();emit();const request=Promise.resolve().then(session).then(s=>{if(version!==epoch)return state;if(s?.authenticated===true)return accept(s.user);if(s?.authenticated===false)return clear();throw Error('invalid_session');}).catch(()=>{if(version===epoch){state={phase:'pending',user:null,error:true};pending();emit();}return state;}).finally(()=>{if(flight===request)flight=null;});flight=request;return request;}return Object.freeze({refresh,accept,clear,snapshot:()=>state});}
+window.addEventListener('storage',e=>{if(e.key===LOGOUT){guest();window.dispatchEvent(new Event('newplay:peer-logout'));}});
+window.addEventListener('pageshow',e=>{if(e.persisted)pending();});pending();window.NewPlayNavigationVisual=Object.freeze({controller});
+})();

@@ -5,6 +5,7 @@ import { getSiteContent } from '../data/content';
 import { useLanguage, type Lang } from '../i18n/LanguageContext';
 import { AppLink, useRouter } from '../router/RouterContext';
 import { ActionButton } from './ActionButton';
+import { AccountButton } from '../account/AccountButton';
 
 interface NavbarProps {
   onOpenPremiere: () => void;
@@ -24,6 +25,9 @@ export function Navbar({ onOpenPremiere }: NavbarProps) {
     route === '/lieflat/' ||
     route === '/jump/' ||
     route === '/2048/' ||
+    route === '/stack/' ||
+    route === '/snake/' ||
+    route === '/leaderboard/' ||
     route === '/classic/';
 
   const [scrolled, setScrolled] = useState(false);
@@ -180,15 +184,19 @@ export function Navbar({ onOpenPremiere }: NavbarProps) {
             </ActionButton>
           </div>
 
-          <ActionButton
-            variant="cyber"
-            tone="cobalt"
-            size="sm"
-            href="/games/"
-            magnetic={false}
-          >
-            {isEn ? 'Explore Games' : '发现游戏'}
-          </ActionButton>
+          <div className="hidden md:inline-flex">
+            <ActionButton
+              variant="cyber"
+              tone="cobalt"
+              size="sm"
+              href="/games/"
+              magnetic={false}
+            >
+              {isEn ? 'Explore Games' : '发现游戏'}
+            </ActionButton>
+          </div>
+
+          <AccountButton />
 
           <button
             type="button"

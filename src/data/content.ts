@@ -428,7 +428,7 @@ const GAME_CARDS_ZH: GameCardItem[] = [
     deckImage: '/assets/generated/deck-poker.webp',
     badge: 'CLASSIC CARDS · 德州扑克',
     highlights: ['轻社交牌桌氛围', '快节奏策略博弈', '与同好组局开玩'],
-    ctaLabel: '探索棋牌空间',
+    ctaLabel: '探索脑力竞技',
   },
 ];
 

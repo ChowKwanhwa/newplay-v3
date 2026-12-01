@@ -1,0 +1,141 @@
+@font-face{font-family:"NewPlay Douyin";src:url("/fonts/DouyinSansBold.ttf") format("truetype");font-weight:400;font-display:swap}
+/* Applied only when a game runs inside the newplay.game page shell (html.np-embedded).
+   The parent page owns site navigation, so the game's own back / home links are hidden.
+   Game controls (sound, pause, help, board, account) stay visible. */
+html.np-embedded .game-nav-back,
+html.np-embedded .game-nav-brand,
+html.np-embedded .stack-nav-home,
+html.np-embedded .stack-nav-explore,
+html.np-embedded .snake-home,
+html.np-embedded .snake-back {
+  display: none !important;
+}
+html.np-embedded .game-nav,
+html.np-embedded header.top,
+html.np-embedded body > header:first-of-type {
+  justify-content: flex-end !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom-color: transparent !important;
+}
+html.np-embedded {
+  scrollbar-width: none;
+  --np-accent: #0be08b;
+  --np-gold: #ffe44d;
+  --np-ink: #060f2d;
+}
+html.np-embedded::-webkit-scrollbar { display: none; }
+html.np-embedded :focus-visible {
+  outline: 2px solid var(--np-gold);
+  outline-offset: 2px;
+}
+html.np-embedded .np-avatar {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 2px rgba(11, 224, 139, 0.6);
+}
+
+/* ---------- v2 skin (embedded only). Colours and surfaces only, no geometry. ---------- */
+html.np-embedded body {
+  font-family: 'NewPlay Douyin', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+/* 2048 */
+html.np-embedded body.game-nav-page-2048 {
+  --ink: #e8f3ff;
+  --muted: #8ea6c7;
+  --blue: #0be08b;
+  background:
+    radial-gradient(60% 50% at 70% 20%, rgba(35, 75, 255, 0.35), transparent 70%),
+    radial-gradient(50% 40% at 10% 90%, rgba(11, 224, 139, 0.18), transparent 70%),
+    #060f2d;
+  color: #e8f3ff;
+}
+html.np-embedded .game-nav-page-2048 .intro h1,
+html.np-embedded .game-nav-page-2048 .intro p { color: #e8f3ff; }
+html.np-embedded .game-nav-page-2048 .score-box {
+  background: rgba(8, 18, 52, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+html.np-embedded .game-nav-page-2048 .score-box.best { background: rgba(35, 75, 255, 0.22); border-color: rgba(89, 210, 255, 0.35); }
+html.np-embedded .game-nav-page-2048 .score-box > span,
+html.np-embedded .game-nav-page-2048 .score-box.best i { color: #8ea6c7; }
+html.np-embedded .game-nav-page-2048 .score-box:not(.np-record-box) > span::before { color: #0be08b; }
+html.np-embedded .game-nav-page-2048 .score-box > b { color: #0be08b; }
+html.np-embedded .game-nav-page-2048 .control {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  color: #dbe7ff;
+}
+html.np-embedded .game-nav-page-2048 .new-game {
+  background: #0be08b;
+  border-color: #0be08b;
+  color: #051030;
+  box-shadow: 0 3px 0 #05895a, 0 10px 24px rgba(11, 224, 139, 0.35);
+}
+html.np-embedded .game-nav-page-2048 .board-frame {
+  background: linear-gradient(135deg, #2b4fd8 0%, #18306f 45%, #0c1a44 100%);
+  box-shadow: inset 0 2px 1px #6f8cff, inset -2px -2px 2px #08122f, 0 8px 0 #0a1638, 0 30px 60px rgba(35, 75, 255, 0.35);
+}
+html.np-embedded .game-nav-page-2048 .board-rim { background: #0b1a45; }
+
+/* Jump */
+html.np-embedded body.game-nav-page-jump { background: #060f2d; }
+
+/* Stack and Snake are dark already; align their accents with the site. */
+html.np-embedded .stack-account,
+html.np-embedded #snake-account {
+  border-color: rgba(11, 224, 139, 0.55) !important;
+  color: #a8f5d5 !important;
+}
+html.np-embedded .game-nav-page-2048 .np-record-comparison span { color: #8ea6c7 !important; }
+html.np-embedded .game-nav-page-2048 .np-record-comparison strong { color: #ffffff !important; }
+html.np-embedded .game-nav-page-2048 .np-2048-coin-box {
+  background: rgba(255, 228, 77, 0.12) !important;
+  border-color: rgba(255, 228, 77, 0.4) !important;
+  color: #ffe44d !important;
+}
+html.np-embedded .game-nav-page-2048 .np-2048-coin-box * { color: #ffe44d !important; }
+html.np-embedded .game-nav-action {
+  background: rgba(8, 18, 52, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #dbe7ff !important;
+  box-shadow: none !important;
+}
+
+/* Snake: paid escape is removed. Hide its brief card and button. */
+html.np-embedded .brief-item:has(.brief-symbol.escape),
+html.np-embedded #plusDash {
+  display: none !important;
+}
+
+/* 2048 / Jump: the nav bar only holds one tool button once back/home are hidden.
+   Float it over the game instead of keeping a full-width bar. */
+html.np-embedded .game-nav {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 14px;
+  left: 14px !important;
+  right: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  z-index: 30;
+  pointer-events: none;
+}
+html.np-embedded .game-nav .game-nav-tools { pointer-events: auto; }
+html.np-embedded { --game-nav-height: 0px; }
+html.np-embedded .game-nav-page-2048 .game-nav { bottom: auto; top: 12px !important; left: auto !important; right: 12px !important; }
+/* Jump: sit the help button in the HUD row, left of trophy / sound / pause (3 × 36px + gaps). */
+html.np-embedded .game-nav-page-jump .game-nav { bottom: auto; top: 18px !important; left: auto !important; right: 170px !important; }
+html.np-embedded .game-nav-page-jump #help-open { width: 36px; height: 36px; padding: 8px; }
+/* Jump: the per-session demo wallet is not used on the site; points live in the game account. */
+html.np-embedded .wallet-hud, html.np-embedded .wallet-history { display: none !important; }

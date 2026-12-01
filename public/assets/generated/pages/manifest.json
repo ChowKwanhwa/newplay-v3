@@ -1,20 +1,16 @@
 {
   "images": {
     "studio-ai-hero": {
-      "file": "studio-ai-hero.webp",
-      "url": "https://visionary.beer/api/generations/18b9fc5f-c864-439c-a3d7-2c488b4f0386/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiMThiOWZjNWYtYzg2NC00MzljLWEzZDctMmM0ODhiNGYwMzg2IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzU0NzcsImV4cCI6MTc5NTc0MjY3N30.zAy9PEpmFy54btiF5_Pt8RKVBY50aygmKeajmLzaLjI"
+      "file": "studio-ai-hero.webp"
     },
     "about-hero-wide": {
-      "file": "about-hero-wide.webp",
-      "url": "https://visionary.beer/api/generations/c5afd9f3-8dbb-4659-9613-9b7d69787ea9/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiYzVhZmQ5ZjMtOGRiYi00NjU5LTk2MTMtOWI3ZDY5Nzg3ZWE5IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzU0NzcsImV4cCI6MTc5NTc0MjY3N30.Diz8RcdYTYX1xls72UljVynV6SaCnhzUy73tzrkqOco"
+      "file": "about-hero-wide.webp"
     },
     "coop-hero-wide": {
-      "file": "coop-hero-wide.webp",
-      "url": "https://visionary.beer/api/generations/e2a33284-10a6-4c03-82dc-06f52ffe3df9/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiZTJhMzMyODQtMTBhNi00YzAzLTgyZGMtMDZmNTJmZmUzZGY5IiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzU0NzgsImV4cCI6MTc5NTc0MjY3OH0.dNhz40EQ4Qwj8pXPSCWyDMA2tAwLwvEsII8Ov_oFbz0"
+      "file": "coop-hero-wide.webp"
     },
     "newcoin-hero-wide": {
-      "file": "newcoin-hero-wide.webp",
-      "url": "https://visionary.beer/api/generations/9fb304c5-456a-4d7d-8db0-6b3c487bde92/image?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdXJwb3NlIjoib3BlbmFwaS1nZW5lcmF0aW9uLWltYWdlIiwiZ2VuZXJhdGlvbklkIjoiOWZiMzA0YzUtNDU2YS00ZDdkLThkYjAtNmIzYzQ4N2JkZTkyIiwiYWN0b3JJZCI6ImNtdGY1cGJoZTQ5dzExNG4zcnRuM3RmanMiLCJhY3RvclR5cGUiOiJhcGlLZXkiLCJpYXQiOjE3OTU3MzU0ODQsImV4cCI6MTc5NTc0MjY4NH0.NUIS-zLGU07IY74yvwDNWHofnxkHcbqQJarj7O6yB6M"
+      "file": "newcoin-hero-wide.webp"
     }
   },
   "videos": {
